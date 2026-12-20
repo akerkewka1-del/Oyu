@@ -1,0 +1,651 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ою-өрнек әлемі</title>
+<meta name="claude:search" content="Қазақтың ұлттық ою-өрнектерін үйретуге арналған интерактивті білім ойыны. Төрт деңгей: оюды тану, атау мен мағынаға сәйкестендіру (сүйреп апару), оюды бөліктерден құрастыру және күрделі сұрақтар. Ұпай, жұлдыз, таймер бар. Ұлттық кілем мен текемет нақышындағы жарқын дизайн. Қазақ оюы викторинасы, ою-өрнек пазлы.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;800&family=Nunito:wght@600;700;800&display=swap&subset=cyrillic,cyrillic-ext">
+<style>
+/* Layout: a framed felt-rug page. Ornament strips top and bottom, a centered play column, one accent colour per level. */
+:root{
+  --paper:#fff4d6; --paper2:#ffe8ad; --ink:#2b1b12; --ink2:#5b4636;
+  --gold:#e3a72f; --goldd:#a8730a; --red:#c8333a; --redd:#8a1f24;
+  --blue:#2477b8; --blued:#174a7c; --green:#3c9a5f; --greend:#1d5c3c; --plum:#8a3a7a; --plumd:#5a2150;
+  --ok:#2a8f55; --bad:#c9382f; --oyu:#9b1c1c;
+  --serif:"Noto Serif",Georgia,"Times New Roman",serif;
+  --sans:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+#app{min-height:100%;display:flex;flex-direction:column;background:var(--pat),linear-gradient(160deg,var(--bg1),var(--bg2));transition:background .3s}
+.lv0{--bg1:#fff1c9;--bg2:#ffdb88;--acc:var(--redd);--accl:#f6c9c4}
+.lv1{--bg1:#d9f0fc;--bg2:#98cdee;--acc:var(--blued);--accl:#bcdff5}
+.lv2{--bg1:#ffddd2;--bg2:#f4a591;--acc:var(--redd);--accl:#f9c3b6}
+.lv3{--bg1:#ddf3d2;--bg2:#98d6a6;--acc:var(--greend);--accl:#c2e8c6}
+.lv4{--bg1:#f8e5a8;--bg2:#e9b64a;--acc:var(--plumd);--accl:#efd18a}
+.strip{height:44px;flex:none;background:var(--stripPat),var(--strip);background-repeat:repeat-x;background-size:auto 44px;border-block:3px solid var(--gold)}
+.lv0 .strip{--strip:#8a1f24}.lv1 .strip{--strip:#174a7c}.lv2 .strip{--strip:#8a1f24}.lv3 .strip{--strip:#1d5c3c}.lv4 .strip{--strip:#5a2150}
+.wrap{flex:1;width:100%;max-width:880px;margin:0 auto;padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.15;text-wrap:balance}
+button{font-family:inherit}
+.orn{display:block;color:var(--oyu)}
+.orn .cut{fill:var(--paper)} .orn .cutl{stroke:var(--paper)}
+
+/* buttons */
+.btn{min-height:48px;padding:10px 22px;border:2px solid var(--goldd);background:var(--gold);color:var(--ink);font:800 17px var(--sans);border-radius:8px;box-shadow:0 4px 0 var(--goldd);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--goldd)}
+.btn.ghost{background:var(--paper)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn:focus-visible,.opt:focus-visible,.lvcard:focus-visible,input:focus-visible{outline:3px solid var(--blued);outline-offset:2px}
+
+/* home */
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--paper);border:3px solid var(--goldd);border-radius:12px;padding:16px 18px;box-shadow:0 0 0 4px var(--paper2),0 8px 0 rgba(90,40,10,.18)}
+.hero svg.yurt{width:132px;flex:none}
+.hero .txt{flex:1;min-width:230px}
+.eyebrow{font:800 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--redd);margin:0 0 6px}
+.hero h1{font-size:clamp(30px,7vw,46px);color:var(--redd)}
+.hero p.lead{margin:8px 0 0;color:var(--ink2);font-weight:600}
+.panel{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.stat{background:var(--paper);border:2px solid var(--goldd);border-radius:10px;padding:10px 14px}
+.stat small{display:block;font-weight:800;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.stat b{font:800 24px var(--serif);font-variant-numeric:tabular-nums}
+.panel .stat:first-child{grid-column:1/-1}
+.stat input{width:100%;min-height:40px;border:2px solid var(--gold);border-radius:6px;background:#fff;padding:4px 10px;font:700 18px var(--sans);color:var(--ink)}
+.rank b{font-size:19px;color:var(--redd)}
+.lvgrid{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.lvcard{position:relative;display:grid;grid-template-columns:72px 1fr;gap:6px 14px;align-items:center;text-align:left;background:var(--paper);border:3px solid var(--goldd);border-top:10px solid var(--c);border-radius:12px;padding:14px;cursor:pointer;color:var(--ink);font:inherit;box-shadow:0 6px 0 rgba(90,40,10,.2);touch-action:manipulation}
+.lvcard:active:not([disabled]){transform:translateY(3px);box-shadow:0 3px 0 rgba(90,40,10,.2)}
+.lvcard[disabled]{cursor:not-allowed;filter:saturate(.35);opacity:.8}
+.lvcard .ico{grid-row:span 3;width:72px;height:72px;background:var(--paper2);border:2px solid var(--gold);border-radius:8px;padding:6px}
+.lvcard .ico svg{width:100%;height:100%}
+.lvcard h3{font-size:21px;color:var(--c)}
+.lvcard .sub{font-weight:600;color:var(--ink2);font-size:15px}
+.lvcard .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:14px}
+.stars{display:inline-flex;gap:3px}
+.stars svg{width:26px;height:26px}
+.stars .on{fill:var(--gold);stroke:var(--goldd)} .stars .off{fill:none;stroke:#b8a37a}
+.stars path{stroke-width:2;stroke-linejoin:round}
+.links{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px;color:var(--ink2);font-weight:700}
+.linkbtn{background:none;border:0;padding:8px 4px;color:var(--redd);font:800 15px var(--sans);text-decoration:underline;cursor:pointer}
+
+/* game shell */
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hud .ttl{flex:1;min-width:150px;font:800 clamp(18px,4.4vw,24px) var(--serif);color:var(--acc)}
+.pill{display:inline-flex;gap:6px;align-items:baseline;background:var(--paper);border:2px solid var(--goldd);border-radius:999px;padding:6px 16px;font-weight:800}
+.pill b{font:800 20px var(--sans);font-variant-numeric:tabular-nums;color:var(--acc)}
+.timer{margin-top:12px;display:flex;align-items:center;gap:10px}
+.tbar{flex:1;height:16px;background:var(--paper);border:2px solid var(--goldd);border-radius:999px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--acc);transition:width .12s linear}
+.tbar.low i{background:var(--bad)}
+.timer span{font:800 22px var(--sans);min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.timer small{font-weight:700;color:var(--ink2)}
+.prog{margin:12px 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:18px}
+.prog i{width:14px;height:14px;transform:rotate(45deg);border:2px solid var(--acc);background:transparent}
+.prog i.done{background:var(--acc)} .prog i.cur{background:var(--gold);border-color:var(--goldd);width:18px;height:18px}
+.prog em{font-style:normal;font-weight:800;margin-left:6px;color:var(--ink2)}
+.qcard{background:var(--paper);border:3px solid var(--goldd);border-radius:12px;padding:18px;box-shadow:0 0 0 4px var(--paper2),0 8px 0 rgba(90,40,10,.16)}
+.qtxt{margin:6px 0 14px;font:800 clamp(18px,4.5vw,22px) var(--serif);text-align:center;color:var(--ink)}
+.instr{margin:4px 0 12px;font-weight:700;text-align:center;color:var(--ink)}
+.big{width:min(62vw,210px);aspect-ratio:1;margin:0 auto 6px;background:var(--paper2);border:2px solid var(--gold);border-radius:8px;padding:12px;display:grid;place-items:center}
+.big svg{width:100%;height:100%}
+.big.prod{aspect-ratio:auto;padding:14px;gap:6px;text-align:center;font:800 24px var(--serif)}
+.big.prod svg{width:84px;height:84px;margin:auto}
+.pico{color:var(--ink);fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.opts{display:grid;gap:10px}
+.opts.list{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.opts.grid{grid-template-columns:repeat(2,1fr)}
+.opt{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;background:#fff;border:2px solid var(--goldd);border-radius:10px;font:800 18px/1.25 var(--sans);text-align:left;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt .pico{width:34px;height:34px;flex:none}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.right{background:#d5f2dc;border-color:var(--ok)}
+.opt.wrong{background:#fbd9d4;border-color:var(--bad);animation:shake .4s}
+.opts.grid .opt{justify-content:center;padding:8px}
+.otile{display:block;width:100%;max-width:130px;margin:0 auto}
+.otile svg{width:100%;height:auto;aspect-ratio:1}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:700}
+.fb.ok{background:#d5f2dc;border:2px solid var(--ok)}
+.fb.bad{background:#ffe3dc;border:2px solid var(--bad)}
+.fb .ph{font:800 22px var(--serif);display:block}
+.fb .row2{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* level 2 */
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:calc(var(--t) + 22px);padding:10px;background:rgba(255,255,255,.55);border:2px dashed var(--goldd);border-radius:10px;margin-bottom:12px}
+.l2,.l3{--t:76px}
+@media(min-width:600px){.l2,.l3{--t:92px}}
+.tile{width:var(--t);height:var(--t);background:var(--paper);border:2px solid var(--goldd);border-radius:8px;padding:6px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile svg{width:100%;height:100%;pointer-events:none}
+.tile.sel{outline:4px solid var(--blue);outline-offset:1px}
+.lifting{opacity:.3}
+.dragghost{position:fixed;z-index:9999;pointer-events:none;opacity:.94;transform:scale(1.08);box-shadow:0 10px 20px rgba(0,0,0,.3);margin:0}
+.rows{display:grid;gap:9px}
+.row{display:flex;align-items:center;gap:12px;padding:7px;background:var(--paper);border:2px solid var(--goldd);border-radius:10px}
+.cell{flex:0 0 var(--t);width:var(--t);height:var(--t);border:2px dashed var(--gold);border-radius:8px;background:var(--paper2);display:grid;place-items:center}
+.cell .tile{width:100%;height:100%;border:0;background:transparent;cursor:default}
+.lab{font:800 18px/1.3 var(--sans);min-width:0}
+.row.over,.board .slot.over{outline:4px solid var(--blue);outline-offset:-2px;background:#e3f1fb}
+.row.ok{background:#d5f2dc;border-color:var(--ok)}
+.row.shake{animation:shake .4s}
+.endbox{margin-top:14px}
+
+/* level 3 */
+.l3{--bs:min(86vw,330px)}
+.board{position:relative;width:var(--bs);height:var(--bs);margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);background:var(--paper);border:3px solid var(--goldd);border-radius:6px;overflow:hidden}
+.guide{position:absolute;inset:0;opacity:.12;pointer-events:none;padding:0}
+.guide svg{width:100%;height:100%}
+.board .slot{position:relative;border:1px dashed var(--gold);display:grid;place-items:stretch}
+.board .slot .piece{width:100%;height:100%;border:0;border-radius:0;padding:0;background:transparent;cursor:default}
+.board.done .slot{border-color:transparent}
+.board.done .guide{opacity:0}
+.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:calc(var(--bs)*.76);margin:14px auto 0;padding:10px;border:2px dashed var(--goldd);border-radius:10px;background:rgba(255,255,255,.55);min-height:calc(var(--bs)*.4)}
+.piece{width:100%;aspect-ratio:1;height:auto;padding:0;background:var(--paper);overflow:hidden}
+.piece svg{width:100%;height:100%;display:block}
+.reveal{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper2);border:2px solid var(--gold);border-radius:10px;padding:12px}
+.reveal .big{width:96px;padding:6px;margin:0}
+
+/* results */
+.result{text-align:center}
+.result h2{font-size:clamp(26px,6vw,36px);color:var(--acc);margin-top:4px}
+.result .stars{margin:14px 0}
+.result .stars svg{width:54px;height:54px}
+.result .stars svg.on{animation:pop .5s both}
+.result .stars svg:nth-child(2){animation-delay:.2s}.result .stars svg:nth-child(3){animation-delay:.4s}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 16px}
+.facts div{background:var(--paper2);border:2px solid var(--gold);border-radius:10px;padding:10px}
+.facts small{display:block;font-weight:800;color:var(--ink2);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.facts b{font:800 26px var(--serif);font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.msg{font-weight:700;color:var(--ink2);margin:6px auto;max-width:46ch}
+
+/* album */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.acard{background:var(--paper);border:3px solid var(--goldd);border-radius:12px;padding:12px;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:start}
+.acard .big{width:104px;padding:8px;margin:0}
+.acard h3{font-size:20px;color:var(--redd)}
+.acard p{margin:4px 0;font-size:15px;font-weight:600}
+.acard .use{font-size:14px;color:var(--ink2);font-weight:700}
+
+/* certificate */
+.cert{position:relative;text-align:center;background:var(--paper);border:3px solid var(--goldd);border-radius:12px;padding:26px 18px;box-shadow:0 0 0 6px var(--paper2),0 0 0 9px var(--gold),0 10px 0 9px rgba(90,40,10,.18);overflow:hidden}
+.cert .orow{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.cert .orow svg{width:42px;height:42px}
+.cert h2{font-size:clamp(28px,7vw,44px);color:var(--redd);margin:8px 0}
+.cert .who{font:800 22px var(--serif)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:fall linear infinite}
+.confetti i:nth-child(3n){background:var(--red)}.confetti i:nth-child(3n+1){background:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9000;width:min(92vw,560px);padding:12px 16px;border-radius:12px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer}
+.toast.ok{background:#d5f2dc;border:2px solid var(--ok)}
+.toast.bad{background:#ffe3dc;border:2px solid var(--bad)}
+.toast b{font-family:var(--serif)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.3) rotate(-30deg);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(520px) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app" class="lv0">
+  <div class="strip" aria-hidden="true"></div>
+  <main class="wrap" id="stage"></main>
+  <div class="strip" aria-hidden="true"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var ORN_INNER={"qoshqar":"<path d=\"M54.98 90.45L55.1 88.82L55.2 87.24L55.3 85.71L55.39 84.23L55.46 82.8L55.53 81.42L55.59 80.07L55.64 78.76L55.68 77.49L55.71 76.24L55.73 75.03L55.74 73.84L55.73 72.67L55.72 71.52L55.7 70.39L55.67 69.28L55.63 68.17L55.57 67.07L55.51 65.98L55.43 64.9L55.35 63.81L55.25 62.72L55.15 61.63L55.03 60.52L54.9 59.41L54.76 58.29L54.61 57.15L54.45 55.98L54.28 54.8L54.1 53.59L53.91 52.36L53.71 51.09L53.5 49.79L53.28 48.44L53.04 47.06L52.8 45.64L52.55 44.16L52.28 42.63L52.01 41.06L51.72 39.42L51.19 36.29L50.17 33.05L48.72 30.01L46.89 27.25L44.71 24.79L42.24 22.69L39.53 20.97L36.65 19.67L33.65 18.8L30.59 18.35L27.54 18.35L24.56 18.76L21.7 19.58L19.02 20.77L16.57 22.31L14.39 24.15L12.51 26.25L10.97 28.56L9.79 31.03L8.97 33.61L8.53 36.23L8.47 38.85L8.77 41.42L9.42 43.88L10.39 46.19L11.66 48.31L13.2 50.19L14.95 51.82L16.88 53.16L18.95 54.19L21.11 54.91L23.31 55.32L25.51 55.4L27.66 55.18L29.71 54.66L31.64 53.87L33.4 52.84L34.97 51.59L36.32 50.15L37.43 48.57L38.28 46.89L38.88 45.13L39.2 43.35L39.27 41.57L39.09 39.84L38.67 38.2L38.03 36.66L37.2 35.27L36.2 34.04L35.06 32.99L33.81 32.14L32.48 31.5L31.11 31.07L29.73 30.85L28.37 30.84L27.06 31.02L25.83 31.38L24.69 31.91L23.68 32.57L22.81 33.36L22.09 34.25L21.53 35.2L21.13 36.19L20.91 37.2L20.84 38.19L20.92 39.15L21.15 40.05L21.51 40.87L21.98 41.6L22.45 42.12L24.89 40.05L24.64 39.71L24.49 39.41L24.39 39.07L24.34 38.69L24.35 38.27L24.42 37.83L24.57 37.37L24.8 36.92L25.11 36.48L25.5 36.07L25.98 35.7L26.53 35.4L27.14 35.16L27.82 35.01L28.54 34.96L29.28 35.01L30.05 35.18L30.8 35.47L31.54 35.88L32.23 36.41L32.86 37.05L33.41 37.81L33.86 38.66L34.2 39.59L34.4 40.59L34.47 41.64L34.38 42.72L34.13 43.81L33.71 44.88L33.14 45.9L32.41 46.86L31.53 47.72L30.51 48.47L29.36 49.08L28.12 49.54L26.79 49.82L25.41 49.91L24 49.81L22.58 49.5L21.2 48.98L19.87 48.27L18.64 47.35L17.52 46.25L16.56 44.97L15.76 43.55L15.16 42L14.78 40.36L14.63 38.64L14.73 36.9L15.07 35.15L15.66 33.44L16.51 31.8L17.59 30.27L18.89 28.89L20.4 27.68L22.09 26.69L23.93 25.92L25.89 25.41L27.93 25.18L30.02 25.24L32.1 25.59L34.14 26.24L36.11 27.18L37.94 28.41L39.61 29.9L41.07 31.63L42.3 33.57L43.25 35.69L43.91 37.96L44.28 40.58L44.51 42.22L44.72 43.8L44.92 45.32L45.11 46.79L45.29 48.2L45.46 49.57L45.62 50.89L45.76 52.17L45.9 53.41L46.02 54.61L46.14 55.78L46.24 56.92L46.33 58.03L46.41 59.12L46.48 60.18L46.54 61.23L46.59 62.26L46.63 63.27L46.66 64.28L46.68 65.29L46.69 66.29L46.69 67.3L46.68 68.31L46.66 69.33L46.63 70.36L46.59 71.41L46.54 72.48L46.48 73.57L46.41 74.68L46.33 75.82L46.25 77L46.15 78.21L46.04 79.46L45.93 80.75L45.8 82.09L45.66 83.47L45.52 84.91L45.36 86.4L45.2 87.94L45.02 89.55Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path d=\"M54.98 90.45L55.1 88.82L55.2 87.24L55.3 85.71L55.39 84.23L55.46 82.8L55.53 81.42L55.59 80.07L55.64 78.76L55.68 77.49L55.71 76.24L55.73 75.03L55.74 73.84L55.73 72.67L55.72 71.52L55.7 70.39L55.67 69.28L55.63 68.17L55.57 67.07L55.51 65.98L55.43 64.9L55.35 63.81L55.25 62.72L55.15 61.63L55.03 60.52L54.9 59.41L54.76 58.29L54.61 57.15L54.45 55.98L54.28 54.8L54.1 53.59L53.91 52.36L53.71 51.09L53.5 49.79L53.28 48.44L53.04 47.06L52.8 45.64L52.55 44.16L52.28 42.63L52.01 41.06L51.72 39.42L51.19 36.29L50.17 33.05L48.72 30.01L46.89 27.25L44.71 24.79L42.24 22.69L39.53 20.97L36.65 19.67L33.65 18.8L30.59 18.35L27.54 18.35L24.56 18.76L21.7 19.58L19.02 20.77L16.57 22.31L14.39 24.15L12.51 26.25L10.97 28.56L9.79 31.03L8.97 33.61L8.53 36.23L8.47 38.85L8.77 41.42L9.42 43.88L10.39 46.19L11.66 48.31L13.2 50.19L14.95 51.82L16.88 53.16L18.95 54.19L21.11 54.91L23.31 55.32L25.51 55.4L27.66 55.18L29.71 54.66L31.64 53.87L33.4 52.84L34.97 51.59L36.32 50.15L37.43 48.57L38.28 46.89L38.88 45.13L39.2 43.35L39.27 41.57L39.09 39.84L38.67 38.2L38.03 36.66L37.2 35.27L36.2 34.04L35.06 32.99L33.81 32.14L32.48 31.5L31.11 31.07L29.73 30.85L28.37 30.84L27.06 31.02L25.83 31.38L24.69 31.91L23.68 32.57L22.81 33.36L22.09 34.25L21.53 35.2L21.13 36.19L20.91 37.2L20.84 38.19L20.92 39.15L21.15 40.05L21.51 40.87L21.98 41.6L22.45 42.12L24.89 40.05L24.64 39.71L24.49 39.41L24.39 39.07L24.34 38.69L24.35 38.27L24.42 37.83L24.57 37.37L24.8 36.92L25.11 36.48L25.5 36.07L25.98 35.7L26.53 35.4L27.14 35.16L27.82 35.01L28.54 34.96L29.28 35.01L30.05 35.18L30.8 35.47L31.54 35.88L32.23 36.41L32.86 37.05L33.41 37.81L33.86 38.66L34.2 39.59L34.4 40.59L34.47 41.64L34.38 42.72L34.13 43.81L33.71 44.88L33.14 45.9L32.41 46.86L31.53 47.72L30.51 48.47L29.36 49.08L28.12 49.54L26.79 49.82L25.41 49.91L24 49.81L22.58 49.5L21.2 48.98L19.87 48.27L18.64 47.35L17.52 46.25L16.56 44.97L15.76 43.55L15.16 42L14.78 40.36L14.63 38.64L14.73 36.9L15.07 35.15L15.66 33.44L16.51 31.8L17.59 30.27L18.89 28.89L20.4 27.68L22.09 26.69L23.93 25.92L25.89 25.41L27.93 25.18L30.02 25.24L32.1 25.59L34.14 26.24L36.11 27.18L37.94 28.41L39.61 29.9L41.07 31.63L42.3 33.57L43.25 35.69L43.91 37.96L44.28 40.58L44.51 42.22L44.72 43.8L44.92 45.32L45.11 46.79L45.29 48.2L45.46 49.57L45.62 50.89L45.76 52.17L45.9 53.41L46.02 54.61L46.14 55.78L46.24 56.92L46.33 58.03L46.41 59.12L46.48 60.18L46.54 61.23L46.59 62.26L46.63 63.27L46.66 64.28L46.68 65.29L46.69 66.29L46.69 67.3L46.68 68.31L46.66 69.33L46.63 70.36L46.59 71.41L46.54 72.48L46.48 73.57L46.41 74.68L46.33 75.82L46.25 77L46.15 78.21L46.04 79.46L45.93 80.75L45.8 82.09L45.66 83.47L45.52 84.91L45.36 86.4L45.2 87.94L45.02 89.55Z\"/></g><path d=\"M45 62C41 56 41 48 44 42C48 48 50 56 49 63Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path d=\"M45 62C41 56 41 48 44 42C48 48 50 56 49 63Z\"/></g>","synar":"<g transform=\"translate(24 0)\"><path d=\"M54.98 90.45L55.1 88.82L55.2 87.24L55.3 85.71L55.39 84.23L55.46 82.8L55.53 81.42L55.59 80.07L55.64 78.76L55.68 77.49L55.71 76.24L55.73 75.03L55.74 73.84L55.73 72.67L55.72 71.52L55.7 70.39L55.67 69.28L55.63 68.17L55.57 67.07L55.51 65.98L55.43 64.9L55.35 63.81L55.25 62.72L55.15 61.63L55.03 60.52L54.9 59.41L54.76 58.29L54.61 57.15L54.45 55.98L54.28 54.8L54.1 53.59L53.91 52.36L53.71 51.09L53.5 49.79L53.28 48.44L53.04 47.06L52.8 45.64L52.55 44.16L52.28 42.63L52.01 41.06L51.72 39.42L51.19 36.29L50.17 33.05L48.72 30.01L46.89 27.25L44.71 24.79L42.24 22.69L39.53 20.97L36.65 19.67L33.65 18.8L30.59 18.35L27.54 18.35L24.56 18.76L21.7 19.58L19.02 20.77L16.57 22.31L14.39 24.15L12.51 26.25L10.97 28.56L9.79 31.03L8.97 33.61L8.53 36.23L8.47 38.85L8.77 41.42L9.42 43.88L10.39 46.19L11.66 48.31L13.2 50.19L14.95 51.82L16.88 53.16L18.95 54.19L21.11 54.91L23.31 55.32L25.51 55.4L27.66 55.18L29.71 54.66L31.64 53.87L33.4 52.84L34.97 51.59L36.32 50.15L37.43 48.57L38.28 46.89L38.88 45.13L39.2 43.35L39.27 41.57L39.09 39.84L38.67 38.2L38.03 36.66L37.2 35.27L36.2 34.04L35.06 32.99L33.81 32.14L32.48 31.5L31.11 31.07L29.73 30.85L28.37 30.84L27.06 31.02L25.83 31.38L24.69 31.91L23.68 32.57L22.81 33.36L22.09 34.25L21.53 35.2L21.13 36.19L20.91 37.2L20.84 38.19L20.92 39.15L21.15 40.05L21.51 40.87L21.98 41.6L22.45 42.12L24.89 40.05L24.64 39.71L24.49 39.41L24.39 39.07L24.34 38.69L24.35 38.27L24.42 37.83L24.57 37.37L24.8 36.92L25.11 36.48L25.5 36.07L25.98 35.7L26.53 35.4L27.14 35.16L27.82 35.01L28.54 34.96L29.28 35.01L30.05 35.18L30.8 35.47L31.54 35.88L32.23 36.41L32.86 37.05L33.41 37.81L33.86 38.66L34.2 39.59L34.4 40.59L34.47 41.64L34.38 42.72L34.13 43.81L33.71 44.88L33.14 45.9L32.41 46.86L31.53 47.72L30.51 48.47L29.36 49.08L28.12 49.54L26.79 49.82L25.41 49.91L24 49.81L22.58 49.5L21.2 48.98L19.87 48.27L18.64 47.35L17.52 46.25L16.56 44.97L15.76 43.55L15.16 42L14.78 40.36L14.63 38.64L14.73 36.9L15.07 35.15L15.66 33.44L16.51 31.8L17.59 30.27L18.89 28.89L20.4 27.68L22.09 26.69L23.93 25.92L25.89 25.41L27.93 25.18L30.02 25.24L32.1 25.59L34.14 26.24L36.11 27.18L37.94 28.41L39.61 29.9L41.07 31.63L42.3 33.57L43.25 35.69L43.91 37.96L44.28 40.58L44.51 42.22L44.72 43.8L44.92 45.32L45.11 46.79L45.29 48.2L45.46 49.57L45.62 50.89L45.76 52.17L45.9 53.41L46.02 54.61L46.14 55.78L46.24 56.92L46.33 58.03L46.41 59.12L46.48 60.18L46.54 61.23L46.59 62.26L46.63 63.27L46.66 64.28L46.68 65.29L46.69 66.29L46.69 67.3L46.68 68.31L46.66 69.33L46.63 70.36L46.59 71.41L46.54 72.48L46.48 73.57L46.41 74.68L46.33 75.82L46.25 77L46.15 78.21L46.04 79.46L45.93 80.75L45.8 82.09L45.66 83.47L45.52 84.91L45.36 86.4L45.2 87.94L45.02 89.55Z\"/><path d=\"M45 62C41 56 41 48 44 42C48 48 50 56 49 63Z\"/></g>","qos":"<g transform=\"translate(-4 0)\"><path d=\"M50.5 92.04L50.48 90.59L50.49 89.24L50.51 87.92L50.56 86.65L50.61 85.41L50.69 84.21L50.78 83.03L50.88 81.89L50.99 80.77L51.12 79.67L51.25 78.59L51.39 77.52L51.54 76.47L51.69 75.42L51.85 74.38L52.01 73.35L52.16 72.31L52.32 71.27L52.48 70.23L52.64 69.18L52.78 68.13L52.93 67.06L53.06 65.97L53.18 64.87L53.29 63.75L53.39 62.62L53.47 61.46L53.53 60.27L53.58 59.07L53.6 57.83L53.6 56.56L53.58 55.26L53.53 53.93L53.46 52.56L53.36 51.16L53.22 49.71L53.06 48.22L52.86 46.69L52.63 45.11L52.37 43.49L52 41.34L51.32 39.08L50.35 36.95L49.12 34.98L47.66 33.22L46.01 31.68L44.18 30.38L42.23 29.34L40.18 28.58L38.07 28.1L35.94 27.91L33.83 27.99L31.78 28.34L29.81 28.96L27.97 29.81L26.28 30.89L24.76 32.16L23.44 33.61L22.33 35.19L21.46 36.88L20.82 38.65L20.43 40.46L20.28 42.28L20.38 44.08L20.7 45.83L21.24 47.5L21.99 49.05L22.92 50.47L24.02 51.74L25.25 52.83L26.6 53.74L28.03 54.45L29.52 54.95L31.04 55.25L32.56 55.34L34.05 55.24L35.49 54.93L36.86 54.45L38.12 53.81L39.27 53.01L40.28 52.09L41.14 51.06L41.84 49.94L42.38 48.76L42.75 47.55L42.94 46.32L42.97 45.1L42.84 43.92L42.56 42.79L42.13 41.73L41.58 40.75L40.91 39.89L40.15 39.14L39.32 38.51L38.43 38.02L37.5 37.66L36.56 37.44L35.61 37.35L34.69 37.4L33.81 37.56L32.99 37.84L32.23 38.23L31.56 38.7L30.97 39.25L30.49 39.86L30.11 40.51L29.84 41.18L29.67 41.87L29.61 42.56L29.65 43.11L32.65 43.04L32.66 42.72L32.72 42.49L32.81 42.26L32.94 42.03L33.12 41.8L33.34 41.59L33.6 41.4L33.9 41.23L34.24 41.1L34.61 41.02L35.01 40.98L35.42 41L35.85 41.08L36.29 41.22L36.71 41.43L37.13 41.7L37.51 42.04L37.86 42.44L38.16 42.9L38.4 43.41L38.58 43.97L38.69 44.57L38.72 45.19L38.66 45.83L38.52 46.48L38.28 47.11L37.96 47.73L37.54 48.32L37.03 48.85L36.45 49.33L35.79 49.74L35.07 50.06L34.29 50.29L33.47 50.42L32.62 50.43L31.76 50.34L30.9 50.13L30.06 49.8L29.25 49.35L28.5 48.79L27.81 48.12L27.2 47.35L26.69 46.5L26.29 45.56L26.01 44.57L25.86 43.52L25.84 42.45L25.98 41.37L26.25 40.29L26.67 39.25L27.24 38.25L27.94 37.32L28.77 36.47L29.72 35.74L30.78 35.12L31.92 34.63L33.13 34.3L34.4 34.13L35.7 34.12L37 34.28L38.29 34.62L39.54 35.13L40.73 35.81L41.84 36.65L42.84 37.65L43.72 38.78L44.45 40.02L45.01 41.38L45.4 42.81L45.63 44.51L45.83 46.04L45.99 47.51L46.11 48.93L46.21 50.29L46.28 51.61L46.32 52.88L46.34 54.11L46.33 55.31L46.3 56.47L46.24 57.59L46.17 58.69L46.08 59.77L45.97 60.82L45.85 61.85L45.71 62.87L45.56 63.88L45.39 64.88L45.22 65.87L45.03 66.87L44.84 67.86L44.64 68.86L44.43 69.86L44.22 70.87L44.01 71.9L43.79 72.94L43.58 74L43.36 75.09L43.15 76.19L42.95 77.32L42.75 78.47L42.56 79.66L42.38 80.87L42.21 82.13L42.05 83.41L41.91 84.74L41.79 86.1L41.69 87.51L41.6 88.96L41.54 90.45L41.5 91.96Z\"/></g><g transform=\"translate(100 0) scale(-1 1)\"><g transform=\"translate(-4 0)\"><path d=\"M50.5 92.04L50.48 90.59L50.49 89.24L50.51 87.92L50.56 86.65L50.61 85.41L50.69 84.21L50.78 83.03L50.88 81.89L50.99 80.77L51.12 79.67L51.25 78.59L51.39 77.52L51.54 76.47L51.69 75.42L51.85 74.38L52.01 73.35L52.16 72.31L52.32 71.27L52.48 70.23L52.64 69.18L52.78 68.13L52.93 67.06L53.06 65.97L53.18 64.87L53.29 63.75L53.39 62.62L53.47 61.46L53.53 60.27L53.58 59.07L53.6 57.83L53.6 56.56L53.58 55.26L53.53 53.93L53.46 52.56L53.36 51.16L53.22 49.71L53.06 48.22L52.86 46.69L52.63 45.11L52.37 43.49L52 41.34L51.32 39.08L50.35 36.95L49.12 34.98L47.66 33.22L46.01 31.68L44.18 30.38L42.23 29.34L40.18 28.58L38.07 28.1L35.94 27.91L33.83 27.99L31.78 28.34L29.81 28.96L27.97 29.81L26.28 30.89L24.76 32.16L23.44 33.61L22.33 35.19L21.46 36.88L20.82 38.65L20.43 40.46L20.28 42.28L20.38 44.08L20.7 45.83L21.24 47.5L21.99 49.05L22.92 50.47L24.02 51.74L25.25 52.83L26.6 53.74L28.03 54.45L29.52 54.95L31.04 55.25L32.56 55.34L34.05 55.24L35.49 54.93L36.86 54.45L38.12 53.81L39.27 53.01L40.28 52.09L41.14 51.06L41.84 49.94L42.38 48.76L42.75 47.55L42.94 46.32L42.97 45.1L42.84 43.92L42.56 42.79L42.13 41.73L41.58 40.75L40.91 39.89L40.15 39.14L39.32 38.51L38.43 38.02L37.5 37.66L36.56 37.44L35.61 37.35L34.69 37.4L33.81 37.56L32.99 37.84L32.23 38.23L31.56 38.7L30.97 39.25L30.49 39.86L30.11 40.51L29.84 41.18L29.67 41.87L29.61 42.56L29.65 43.11L32.65 43.04L32.66 42.72L32.72 42.49L32.81 42.26L32.94 42.03L33.12 41.8L33.34 41.59L33.6 41.4L33.9 41.23L34.24 41.1L34.61 41.02L35.01 40.98L35.42 41L35.85 41.08L36.29 41.22L36.71 41.43L37.13 41.7L37.51 42.04L37.86 42.44L38.16 42.9L38.4 43.41L38.58 43.97L38.69 44.57L38.72 45.19L38.66 45.83L38.52 46.48L38.28 47.11L37.96 47.73L37.54 48.32L37.03 48.85L36.45 49.33L35.79 49.74L35.07 50.06L34.29 50.29L33.47 50.42L32.62 50.43L31.76 50.34L30.9 50.13L30.06 49.8L29.25 49.35L28.5 48.79L27.81 48.12L27.2 47.35L26.69 46.5L26.29 45.56L26.01 44.57L25.86 43.52L25.84 42.45L25.98 41.37L26.25 40.29L26.67 39.25L27.24 38.25L27.94 37.32L28.77 36.47L29.72 35.74L30.78 35.12L31.92 34.63L33.13 34.3L34.4 34.13L35.7 34.12L37 34.28L38.29 34.62L39.54 35.13L40.73 35.81L41.84 36.65L42.84 37.65L43.72 38.78L44.45 40.02L45.01 41.38L45.4 42.81L45.63 44.51L45.83 46.04L45.99 47.51L46.11 48.93L46.21 50.29L46.28 51.61L46.32 52.88L46.34 54.11L46.33 55.31L46.3 56.47L46.24 57.59L46.17 58.69L46.08 59.77L45.97 60.82L45.85 61.85L45.71 62.87L45.56 63.88L45.39 64.88L45.22 65.87L45.03 66.87L44.84 67.86L44.64 68.86L44.43 69.86L44.22 70.87L44.01 71.9L43.79 72.94L43.58 74L43.36 75.09L43.15 76.19L42.95 77.32L42.75 78.47L42.56 79.66L42.38 80.87L42.21 82.13L42.05 83.41L41.91 84.74L41.79 86.1L41.69 87.51L41.6 88.96L41.54 90.45L41.5 91.96Z\"/></g></g>","tumar":"<path d=\"M50 9.97L69.32 44.01L30.68 44.01Z\"/><path d=\"M71 46.97L90.32 81.01L51.68 81.01Z\"/><path d=\"M29 46.97L48.32 81.01L9.68 81.01Z\"/>","qanat":"<g transform=\"translate(0 15)\"><path fill-rule=\"evenodd\" d=\"M1 3C15 6.5 33 13 44.5 27C46.5 30.5 47.6 34 47.6 40A9.1 9.1 0 0 1 29.6 40.5C28.6 31 21 24 11 16C7 12.5 3.5 7.5 1 3ZM41.2 41A3 3 0 1 0 35.2 41A3 3 0 1 0 41.2 41Z\"/><path d=\"M51.6 22.01L51.59 21.87L51.58 21.74L51.58 21.6L51.57 21.47L51.57 21.34L51.57 21.21L51.57 21.07L51.57 20.94L51.57 20.8L51.57 20.66L51.57 20.53L51.57 20.39L51.57 20.24L51.57 20.1L51.57 19.96L51.58 19.81L51.58 19.66L51.58 19.51L51.58 19.35L51.58 19.19L51.58 19.04L51.58 18.87L51.57 18.71L51.57 18.54L51.56 18.37L51.56 18.2L51.55 18.02L51.54 17.84L51.52 17.66L51.51 17.47L51.49 17.28L51.47 17.09L51.45 16.89L51.43 16.7L51.4 16.49L51.37 16.28L51.34 16.07L51.3 15.86L51.26 15.64L51.22 15.42L51.12 14.83L50.95 14.2L50.72 13.6L50.44 13.03L50.1 12.5L49.71 12.01L49.29 11.56L48.82 11.16L48.32 10.82L47.8 10.53L47.25 10.29L46.69 10.11L46.12 10L45.55 9.94L44.98 9.93L44.42 9.99L43.87 10.1L43.35 10.26L42.84 10.47L42.37 10.72L41.93 11.02L41.53 11.36L41.17 11.73L40.85 12.13L40.57 12.56L40.35 13.01L40.17 13.47L40.04 13.94L39.96 14.42L39.93 14.89L39.94 15.36L40.01 15.82L40.11 16.27L40.26 16.69L40.45 17.1L40.68 17.47L40.94 17.82L41.23 18.13L41.54 18.41L41.88 18.66L42.23 18.86L42.6 19.02L42.98 19.15L43.36 19.23L43.74 19.27L44.12 19.28L44.49 19.24L44.85 19.17L45.19 19.07L45.52 18.93L45.83 18.76L46.11 18.57L46.36 18.35L46.59 18.11L46.78 17.85L46.95 17.58L47.08 17.3L47.19 17.01L47.26 16.72L47.29 16.43L47.3 16.14L47.28 15.86L47.23 15.59L47.15 15.33L47.04 15.09L46.92 14.86L46.77 14.65L46.61 14.47L46.43 14.31L46.27 14.19L45.52 15.13L45.63 15.22L45.7 15.3L45.76 15.4L45.82 15.5L45.87 15.61L45.9 15.73L45.93 15.86L45.94 16L45.94 16.14L45.92 16.28L45.89 16.42L45.84 16.57L45.77 16.71L45.69 16.85L45.59 16.98L45.48 17.11L45.35 17.23L45.2 17.33L45.05 17.43L44.87 17.51L44.69 17.57L44.5 17.61L44.3 17.64L44.09 17.64L43.88 17.63L43.67 17.59L43.46 17.53L43.25 17.44L43.05 17.34L42.86 17.21L42.67 17.06L42.5 16.89L42.35 16.7L42.21 16.49L42.09 16.27L41.99 16.03L41.92 15.77L41.87 15.51L41.85 15.24L41.85 14.96L41.89 14.68L41.95 14.4L42.04 14.13L42.16 13.86L42.31 13.6L42.48 13.35L42.68 13.12L42.91 12.9L43.16 12.71L43.44 12.54L43.73 12.4L44.04 12.29L44.36 12.2L44.7 12.15L45.04 12.13L45.39 12.15L45.74 12.2L46.09 12.29L46.43 12.41L46.76 12.57L47.07 12.76L47.37 12.98L47.65 13.24L47.91 13.53L48.13 13.84L48.33 14.18L48.5 14.54L48.63 14.92L48.72 15.32L48.78 15.78L48.8 15.98L48.81 16.18L48.83 16.37L48.84 16.55L48.85 16.73L48.85 16.9L48.86 17.08L48.86 17.24L48.86 17.41L48.86 17.57L48.85 17.72L48.85 17.88L48.84 18.03L48.83 18.18L48.82 18.33L48.81 18.47L48.79 18.62L48.78 18.76L48.76 18.9L48.75 19.04L48.73 19.18L48.71 19.32L48.69 19.46L48.67 19.6L48.65 19.74L48.64 19.88L48.62 20.02L48.6 20.16L48.58 20.3L48.56 20.45L48.54 20.59L48.52 20.74L48.5 20.89L48.48 21.04L48.46 21.2L48.45 21.35L48.43 21.51L48.42 21.67L48.41 21.83L48.4 21.99Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path fill-rule=\"evenodd\" d=\"M1 3C15 6.5 33 13 44.5 27C46.5 30.5 47.6 34 47.6 40A9.1 9.1 0 0 1 29.6 40.5C28.6 31 21 24 11 16C7 12.5 3.5 7.5 1 3ZM41.2 41A3 3 0 1 0 35.2 41A3 3 0 1 0 41.2 41Z\"/><path d=\"M51.6 22.01L51.59 21.87L51.58 21.74L51.58 21.6L51.57 21.47L51.57 21.34L51.57 21.21L51.57 21.07L51.57 20.94L51.57 20.8L51.57 20.66L51.57 20.53L51.57 20.39L51.57 20.24L51.57 20.1L51.57 19.96L51.58 19.81L51.58 19.66L51.58 19.51L51.58 19.35L51.58 19.19L51.58 19.04L51.58 18.87L51.57 18.71L51.57 18.54L51.56 18.37L51.56 18.2L51.55 18.02L51.54 17.84L51.52 17.66L51.51 17.47L51.49 17.28L51.47 17.09L51.45 16.89L51.43 16.7L51.4 16.49L51.37 16.28L51.34 16.07L51.3 15.86L51.26 15.64L51.22 15.42L51.12 14.83L50.95 14.2L50.72 13.6L50.44 13.03L50.1 12.5L49.71 12.01L49.29 11.56L48.82 11.16L48.32 10.82L47.8 10.53L47.25 10.29L46.69 10.11L46.12 10L45.55 9.94L44.98 9.93L44.42 9.99L43.87 10.1L43.35 10.26L42.84 10.47L42.37 10.72L41.93 11.02L41.53 11.36L41.17 11.73L40.85 12.13L40.57 12.56L40.35 13.01L40.17 13.47L40.04 13.94L39.96 14.42L39.93 14.89L39.94 15.36L40.01 15.82L40.11 16.27L40.26 16.69L40.45 17.1L40.68 17.47L40.94 17.82L41.23 18.13L41.54 18.41L41.88 18.66L42.23 18.86L42.6 19.02L42.98 19.15L43.36 19.23L43.74 19.27L44.12 19.28L44.49 19.24L44.85 19.17L45.19 19.07L45.52 18.93L45.83 18.76L46.11 18.57L46.36 18.35L46.59 18.11L46.78 17.85L46.95 17.58L47.08 17.3L47.19 17.01L47.26 16.72L47.29 16.43L47.3 16.14L47.28 15.86L47.23 15.59L47.15 15.33L47.04 15.09L46.92 14.86L46.77 14.65L46.61 14.47L46.43 14.31L46.27 14.19L45.52 15.13L45.63 15.22L45.7 15.3L45.76 15.4L45.82 15.5L45.87 15.61L45.9 15.73L45.93 15.86L45.94 16L45.94 16.14L45.92 16.28L45.89 16.42L45.84 16.57L45.77 16.71L45.69 16.85L45.59 16.98L45.48 17.11L45.35 17.23L45.2 17.33L45.05 17.43L44.87 17.51L44.69 17.57L44.5 17.61L44.3 17.64L44.09 17.64L43.88 17.63L43.67 17.59L43.46 17.53L43.25 17.44L43.05 17.34L42.86 17.21L42.67 17.06L42.5 16.89L42.35 16.7L42.21 16.49L42.09 16.27L41.99 16.03L41.92 15.77L41.87 15.51L41.85 15.24L41.85 14.96L41.89 14.68L41.95 14.4L42.04 14.13L42.16 13.86L42.31 13.6L42.48 13.35L42.68 13.12L42.91 12.9L43.16 12.71L43.44 12.54L43.73 12.4L44.04 12.29L44.36 12.2L44.7 12.15L45.04 12.13L45.39 12.15L45.74 12.2L46.09 12.29L46.43 12.41L46.76 12.57L47.07 12.76L47.37 12.98L47.65 13.24L47.91 13.53L48.13 13.84L48.33 14.18L48.5 14.54L48.63 14.92L48.72 15.32L48.78 15.78L48.8 15.98L48.81 16.18L48.83 16.37L48.84 16.55L48.85 16.73L48.85 16.9L48.86 17.08L48.86 17.24L48.86 17.41L48.86 17.57L48.85 17.72L48.85 17.88L48.84 18.03L48.83 18.18L48.82 18.33L48.81 18.47L48.79 18.62L48.78 18.76L48.76 18.9L48.75 19.04L48.73 19.18L48.71 19.32L48.69 19.46L48.67 19.6L48.65 19.74L48.64 19.88L48.62 20.02L48.6 20.16L48.58 20.3L48.56 20.45L48.54 20.59L48.52 20.74L48.5 20.89L48.48 21.04L48.46 21.2L48.45 21.35L48.43 21.51L48.42 21.67L48.41 21.83L48.4 21.99Z\"/></g><path fill-rule=\"evenodd\" d=\"M50 21L56 28.5L50 36L44 28.5ZM50 25.5L52.6 28.5L50 31.5L47.4 28.5Z\"/><path d=\"M50 0C53.4 3.6 54.4 7.6 52.4 11.8L47.6 11.8C45.6 7.6 46.6 3.6 50 0Z\"/><path fill-rule=\"evenodd\" d=\"M50 40L59 54L50 67L41 54ZM50 47.5L54.2 54L50 60.5L45.8 54Z\"/><path d=\"M48.6 34H51.4V41H48.6Z\"/></g>","tabany":"<g transform=\"translate(50 50) scale(.88) translate(-50 -50)\"><path d=\"M1.21 14.65L1.22 14.8L1.23 14.99L1.24 15.23L1.25 15.5L1.27 15.8L1.29 16.13L1.31 16.48L1.34 16.85L1.38 17.22L1.42 17.61L1.48 18L1.56 18.39L1.65 18.77L1.76 19.15L1.89 19.53L2.05 19.88L2.2 20.19L2.35 20.49L2.52 20.81L2.71 21.14L2.91 21.47L3.13 21.8L3.36 22.13L3.61 22.45L3.89 22.77L4.19 23.07L4.52 23.35L4.88 23.61L5.28 23.84L5.74 24.02L6.23 24.13L6.76 24.17L7.27 24.12L7.76 24L8.2 23.83L8.62 23.63L9.02 23.4L9.4 23.15L9.77 22.89L10.14 22.61L10.5 22.32L10.87 22.02L11.24 21.72L11.62 21.42L12 21.12L12.39 20.82L12.79 20.53L13.23 20.23L13.72 19.89L14.24 19.52L14.78 19.13L15.32 18.72L15.88 18.29L16.45 17.86L17.02 17.43L17.6 17L18.19 16.57L18.78 16.15L19.37 15.74L19.96 15.35L20.54 14.98L21.12 14.64L21.69 14.33L22.26 14.04L22.86 13.75L23.49 13.45L24.13 13.16L24.76 12.87L25.39 12.6L26.03 12.34L26.66 12.09L27.28 11.87L27.9 11.66L28.51 11.48L29.1 11.33L29.68 11.21L30.25 11.12L30.79 11.06L31.31 11.03L31.82 11.04L32.33 11.08L32.86 11.15L33.41 11.25L33.97 11.38L34.55 11.54L35.14 11.73L35.74 11.95L36.34 12.19L36.94 12.44L37.54 12.72L38.13 13.01L38.71 13.32L39.28 13.64L39.84 13.96L40.38 14.29L40.89 14.61L41.32 14.92L41.68 15.19L41.99 15.46L42.27 15.72L42.54 16L42.81 16.29L43.09 16.62L43.4 17L43.74 17.41L44.13 17.88L44.56 18.4L45.05 18.97L45.6 19.59L46.23 20.27L46.93 21L47.7 21.77L48.49 22.62L49.35 23.53L50.27 24.51L51.26 25.56L52.29 26.65L53.37 27.79L54.49 28.96L55.65 30.16L56.83 31.38L58.03 32.6L59.24 33.83L60.46 35.05L61.69 36.26L62.9 37.44L64.11 38.6L65.32 39.72L66.57 40.84L67.85 41.93L69.16 42.99L70.48 44.02L71.79 45.02L73.1 46.01L74.39 46.97L75.65 47.93L76.88 48.87L78.06 49.8L79.2 50.73L80.27 51.64L81.27 52.55L82.19 53.45L83.02 54.33L83.79 55.24L84.62 56.17L85.46 57.16L86.27 58.16L87.06 59.18L87.82 60.22L88.55 61.25L89.23 62.29L89.87 63.32L90.47 64.35L91.01 65.36L91.5 66.35L91.93 67.31L92.3 68.24L92.61 69.12L92.85 69.96L93.03 70.73L93.18 71.47L93.28 72.24L93.33 73.05L93.34 73.88L93.3 74.73L93.21 75.6L93.09 76.48L92.92 77.35L92.71 78.22L92.47 79.07L92.2 79.9L91.9 80.7L91.58 81.46L91.24 82.17L90.89 82.83L90.55 83.42L90.22 83.95L89.85 84.47L89.43 85L88.96 85.52L88.43 86.03L87.87 86.53L87.27 87.02L86.63 87.48L85.96 87.92L85.27 88.34L84.56 88.72L83.84 89.08L83.11 89.4L82.37 89.69L81.64 89.94L80.94 90.15L80.25 90.34L79.48 90.49L78.64 90.61L77.74 90.69L76.79 90.74L75.8 90.75L74.79 90.73L73.77 90.67L72.75 90.58L71.74 90.47L70.75 90.32L69.79 90.15L68.87 89.97L68 89.76L67.2 89.55L66.48 89.33L65.83 89.08L65.2 88.78L64.57 88.45L63.96 88.08L63.35 87.68L62.77 87.25L62.2 86.8L61.66 86.32L61.14 85.82L60.65 85.31L60.19 84.79L59.76 84.27L59.37 83.75L59.02 83.24L58.71 82.74L58.44 82.28L58.24 81.82L58.07 81.35L57.93 80.85L57.81 80.33L57.73 79.78L57.68 79.22L57.65 78.65L57.66 78.07L57.69 77.49L57.76 76.91L57.84 76.33L57.96 75.76L58.1 75.21L58.26 74.67L58.45 74.16L58.64 73.68L58.87 73.21L59.16 72.7L59.5 72.17L59.89 71.62L60.32 71.06L60.79 70.51L61.28 69.97L61.79 69.45L62.31 68.96L62.83 68.5L63.35 68.09L63.85 67.74L64.33 67.44L64.77 67.2L65.16 67.03L65.46 66.93L65.75 66.88L66.1 66.87L66.52 66.91L66.99 67.01L67.5 67.16L68.04 67.35L68.58 67.59L69.13 67.87L69.67 68.18L70.19 68.51L70.68 68.85L71.13 69.2L71.53 69.54L71.88 69.88L72.16 70.18L72.37 70.42L72.5 70.64L72.61 70.91L72.7 71.24L72.76 71.62L72.8 72.05L72.81 72.5L72.78 72.97L72.73 73.45L72.66 73.93L72.56 74.39L72.44 74.84L72.3 75.26L72.16 75.64L72.01 75.97L71.87 76.24L71.77 76.41L71.69 76.49L71.58 76.58L71.38 76.67L71.12 76.76L70.79 76.84L70.42 76.9L70.02 76.95L69.6 76.97L69.17 76.99L68.74 76.99L68.31 76.99L67.91 76.98L67.52 76.98L67.16 76.98L66.83 77L66.56 77.03L66.76 79.24L66.94 79.24L67.16 79.24L67.47 79.26L67.83 79.28L68.24 79.3L68.69 79.32L69.17 79.34L69.67 79.34L70.17 79.33L70.69 79.29L71.21 79.23L71.73 79.13L72.25 78.98L72.76 78.76L73.25 78.45L73.67 78.05L74 77.63L74.28 77.19L74.53 76.72L74.76 76.2L74.96 75.66L75.15 75.09L75.3 74.5L75.43 73.89L75.53 73.27L75.6 72.63L75.62 72L75.6 71.36L75.53 70.72L75.39 70.09L75.18 69.47L74.89 68.88L74.55 68.35L74.16 67.84L73.71 67.34L73.21 66.84L72.67 66.36L72.09 65.88L71.47 65.43L70.82 65L70.14 64.6L69.44 64.23L68.72 63.91L67.98 63.64L67.22 63.42L66.44 63.28L65.64 63.23L64.83 63.29L64.04 63.46L63.29 63.71L62.55 64.04L61.82 64.42L61.11 64.87L60.4 65.35L59.71 65.89L59.03 66.45L58.38 67.05L57.74 67.67L57.14 68.31L56.56 68.97L56.02 69.64L55.53 70.32L55.08 71L54.68 71.68L54.33 72.37L54.02 73.08L53.74 73.8L53.5 74.55L53.28 75.32L53.11 76.11L52.96 76.9L52.86 77.71L52.8 78.53L52.78 79.36L52.8 80.19L52.87 81.02L52.99 81.85L53.16 82.68L53.39 83.5L53.67 84.3L53.98 85.08L54.33 85.85L54.73 86.62L55.17 87.39L55.66 88.16L56.19 88.92L56.77 89.67L57.38 90.41L58.04 91.14L58.74 91.84L59.48 92.52L60.27 93.18L61.09 93.8L61.96 94.39L62.87 94.93L63.81 95.43L64.77 95.9L65.78 96.33L66.84 96.74L67.94 97.13L69.08 97.48L70.26 97.81L71.46 98.1L72.69 98.37L73.93 98.59L75.19 98.78L76.45 98.92L77.71 99.02L78.97 99.07L80.22 99.06L81.46 98.99L82.68 98.85L83.84 98.64L84.98 98.37L86.12 98.05L87.25 97.68L88.37 97.25L89.48 96.78L90.57 96.26L91.65 95.69L92.7 95.06L93.73 94.39L94.73 93.67L95.7 92.89L96.63 92.05L97.52 91.16L98.36 90.21L99.13 89.22L99.81 88.19L100.44 87.13L101.03 86.02L101.58 84.87L102.09 83.68L102.56 82.44L102.98 81.17L103.35 79.87L103.66 78.54L103.92 77.17L104.11 75.79L104.24 74.37L104.29 72.94L104.26 71.49L104.14 70.03L103.92 68.57L103.59 67.15L103.18 65.74L102.7 64.35L102.15 62.98L101.54 61.62L100.87 60.27L100.16 58.94L99.39 57.61L98.58 56.31L97.73 55.02L96.84 53.75L95.92 52.5L94.97 51.27L94 50.07L93 48.89L91.95 47.71L90.75 46.56L89.48 45.45L88.17 44.39L86.83 43.39L85.47 42.43L84.1 41.5L82.72 40.6L81.34 39.72L79.96 38.85L78.6 38L77.25 37.16L75.93 36.32L74.65 35.48L73.4 34.64L72.2 33.79L71.03 32.92L69.84 32L68.61 31.01L67.36 29.98L66.09 28.91L64.81 27.83L63.53 26.73L62.26 25.63L61.01 24.53L59.77 23.45L58.57 22.39L57.39 21.36L56.26 20.36L55.18 19.41L54.15 18.52L53.18 17.69L52.29 16.94L51.54 16.26L50.9 15.65L50.32 15.09L49.8 14.57L49.33 14.09L48.89 13.63L48.48 13.2L48.07 12.78L47.65 12.36L47.22 11.94L46.77 11.53L46.28 11.12L45.76 10.71L45.2 10.31L44.59 9.93L43.95 9.55L43.3 9.2L42.64 8.85L41.96 8.51L41.25 8.18L40.53 7.86L39.79 7.55L39.04 7.26L38.27 6.98L37.5 6.73L36.71 6.5L35.91 6.31L35.1 6.14L34.29 6.01L33.47 5.91L32.64 5.86L31.81 5.86L30.98 5.91L30.17 6.01L29.36 6.15L28.57 6.34L27.8 6.56L27.04 6.81L26.29 7.08L25.55 7.38L24.83 7.69L24.12 8.02L23.43 8.36L22.75 8.71L22.08 9.06L21.43 9.42L20.8 9.77L20.16 10.13L19.5 10.52L18.83 10.94L18.18 11.39L17.53 11.85L16.9 12.33L16.28 12.82L15.68 13.31L15.08 13.8L14.51 14.29L13.95 14.77L13.4 15.24L12.88 15.69L12.38 16.13L11.9 16.53L11.45 16.91L11.01 17.27L10.56 17.64L10.11 18.02L9.69 18.4L9.3 18.77L8.93 19.13L8.59 19.47L8.27 19.79L7.97 20.08L7.69 20.35L7.44 20.58L7.21 20.77L7.01 20.93L6.84 21.05L6.72 21.13L6.63 21.18L6.57 21.21L6.53 21.23L6.48 21.25L6.38 21.24L6.25 21.2L6.09 21.12L5.91 21.01L5.72 20.87L5.51 20.69L5.31 20.49L5.1 20.27L4.9 20.04L4.7 19.8L4.51 19.55L4.33 19.3L4.16 19.05L4.01 18.84L3.9 18.64L3.8 18.42L3.71 18.17L3.62 17.89L3.55 17.58L3.48 17.26L3.41 16.93L3.36 16.6L3.31 16.27L3.27 15.94L3.23 15.63L3.19 15.33L3.15 15.05L3.12 14.79L3.08 14.56L3.04 14.37Z\"/><g transform=\"translate(100 0) scale(-1 1)\"><path d=\"M1.21 14.65L1.22 14.8L1.23 14.99L1.24 15.23L1.25 15.5L1.27 15.8L1.29 16.13L1.31 16.48L1.34 16.85L1.38 17.22L1.42 17.61L1.48 18L1.56 18.39L1.65 18.77L1.76 19.15L1.89 19.53L2.05 19.88L2.2 20.19L2.35 20.49L2.52 20.81L2.71 21.14L2.91 21.47L3.13 21.8L3.36 22.13L3.61 22.45L3.89 22.77L4.19 23.07L4.52 23.35L4.88 23.61L5.28 23.84L5.74 24.02L6.23 24.13L6.76 24.17L7.27 24.12L7.76 24L8.2 23.83L8.62 23.63L9.02 23.4L9.4 23.15L9.77 22.89L10.14 22.61L10.5 22.32L10.87 22.02L11.24 21.72L11.62 21.42L12 21.12L12.39 20.82L12.79 20.53L13.23 20.23L13.72 19.89L14.24 19.52L14.78 19.13L15.32 18.72L15.88 18.29L16.45 17.86L17.02 17.43L17.6 17L18.19 16.57L18.78 16.15L19.37 15.74L19.96 15.35L20.54 14.98L21.12 14.64L21.69 14.33L22.26 14.04L22.86 13.75L23.49 13.45L24.13 13.16L24.76 12.87L25.39 12.6L26.03 12.34L26.66 12.09L27.28 11.87L27.9 11.66L28.51 11.48L29.1 11.33L29.68 11.21L30.25 11.12L30.79 11.06L31.31 11.03L31.82 11.04L32.33 11.08L32.86 11.15L33.41 11.25L33.97 11.38L34.55 11.54L35.14 11.73L35.74 11.95L36.34 12.19L36.94 12.44L37.54 12.72L38.13 13.01L38.71 13.32L39.28 13.64L39.84 13.96L40.38 14.29L40.89 14.61L41.32 14.92L41.68 15.19L41.99 15.46L42.27 15.72L42.54 16L42.81 16.29L43.09 16.62L43.4 17L43.74 17.41L44.13 17.88L44.56 18.4L45.05 18.97L45.6 19.59L46.23 20.27L46.93 21L47.7 21.77L48.49 22.62L49.35 23.53L50.27 24.51L51.26 25.56L52.29 26.65L53.37 27.79L54.49 28.96L55.65 30.16L56.83 31.38L58.03 32.6L59.24 33.83L60.46 35.05L61.69 36.26L62.9 37.44L64.11 38.6L65.32 39.72L66.57 40.84L67.85 41.93L69.16 42.99L70.48 44.02L71.79 45.02L73.1 46.01L74.39 46.97L75.65 47.93L76.88 48.87L78.06 49.8L79.2 50.73L80.27 51.64L81.27 52.55L82.19 53.45L83.02 54.33L83.79 55.24L84.62 56.17L85.46 57.16L86.27 58.16L87.06 59.18L87.82 60.22L88.55 61.25L89.23 62.29L89.87 63.32L90.47 64.35L91.01 65.36L91.5 66.35L91.93 67.31L92.3 68.24L92.61 69.12L92.85 69.96L93.03 70.73L93.18 71.47L93.28 72.24L93.33 73.05L93.34 73.88L93.3 74.73L93.21 75.6L93.09 76.48L92.92 77.35L92.71 78.22L92.47 79.07L92.2 79.9L91.9 80.7L91.58 81.46L91.24 82.17L90.89 82.83L90.55 83.42L90.22 83.95L89.85 84.47L89.43 85L88.96 85.52L88.43 86.03L87.87 86.53L87.27 87.02L86.63 87.48L85.96 87.92L85.27 88.34L84.56 88.72L83.84 89.08L83.11 89.4L82.37 89.69L81.64 89.94L80.94 90.15L80.25 90.34L79.48 90.49L78.64 90.61L77.74 90.69L76.79 90.74L75.8 90.75L74.79 90.73L73.77 90.67L72.75 90.58L71.74 90.47L70.75 90.32L69.79 90.15L68.87 89.97L68 89.76L67.2 89.55L66.48 89.33L65.83 89.08L65.2 88.78L64.57 88.45L63.96 88.08L63.35 87.68L62.77 87.25L62.2 86.8L61.66 86.32L61.14 85.82L60.65 85.31L60.19 84.79L59.76 84.27L59.37 83.75L59.02 83.24L58.71 82.74L58.44 82.28L58.24 81.82L58.07 81.35L57.93 80.85L57.81 80.33L57.73 79.78L57.68 79.22L57.65 78.65L57.66 78.07L57.69 77.49L57.76 76.91L57.84 76.33L57.96 75.76L58.1 75.21L58.26 74.67L58.45 74.16L58.64 73.68L58.87 73.21L59.16 72.7L59.5 72.17L59.89 71.62L60.32 71.06L60.79 70.51L61.28 69.97L61.79 69.45L62.31 68.96L62.83 68.5L63.35 68.09L63.85 67.74L64.33 67.44L64.77 67.2L65.16 67.03L65.46 66.93L65.75 66.88L66.1 66.87L66.52 66.91L66.99 67.01L67.5 67.16L68.04 67.35L68.58 67.59L69.13 67.87L69.67 68.18L70.19 68.51L70.68 68.85L71.13 69.2L71.53 69.54L71.88 69.88L72.16 70.18L72.37 70.42L72.5 70.64L72.61 70.91L72.7 71.24L72.76 71.62L72.8 72.05L72.81 72.5L72.78 72.97L72.73 73.45L72.66 73.93L72.56 74.39L72.44 74.84L72.3 75.26L72.16 75.64L72.01 75.97L71.87 76.24L71.77 76.41L71.69 76.49L71.58 76.58L71.38 76.67L71.12 76.76L70.79 76.84L70.42 76.9L70.02 76.95L69.6 76.97L69.17 76.99L68.74 76.99L68.31 76.99L67.91 76.98L67.52 76.98L67.16 76.98L66.83 77L66.56 77.03L66.76 79.24L66.94 79.24L67.16 79.24L67.47 79.26L67.83 79.28L68.24 79.3L68.69 79.32L69.17 79.34L69.67 79.34L70.17 79.33L70.69 79.29L71.21 79.23L71.73 79.13L72.25 78.98L72.76 78.76L73.25 78.45L73.67 78.05L74 77.63L74.28 77.19L74.53 76.72L74.76 76.2L74.96 75.66L75.15 75.09L75.3 74.5L75.43 73.89L75.53 73.27L75.6 72.63L75.62 72L75.6 71.36L75.53 70.72L75.39 70.09L75.18 69.47L74.89 68.88L74.55 68.35L74.16 67.84L73.71 67.34L73.21 66.84L72.67 66.36L72.09 65.88L71.47 65.43L70.82 65L70.14 64.6L69.44 64.23L68.72 63.91L67.98 63.64L67.22 63.42L66.44 63.28L65.64 63.23L64.83 63.29L64.04 63.46L63.29 63.71L62.55 64.04L61.82 64.42L61.11 64.87L60.4 65.35L59.71 65.89L59.03 66.45L58.38 67.05L57.74 67.67L57.14 68.31L56.56 68.97L56.02 69.64L55.53 70.32L55.08 71L54.68 71.68L54.33 72.37L54.02 73.08L53.74 73.8L53.5 74.55L53.28 75.32L53.11 76.11L52.96 76.9L52.86 77.71L52.8 78.53L52.78 79.36L52.8 80.19L52.87 81.02L52.99 81.85L53.16 82.68L53.39 83.5L53.67 84.3L53.98 85.08L54.33 85.85L54.73 86.62L55.17 87.39L55.66 88.16L56.19 88.92L56.77 89.67L57.38 90.41L58.04 91.14L58.74 91.84L59.48 92.52L60.27 93.18L61.09 93.8L61.96 94.39L62.87 94.93L63.81 95.43L64.77 95.9L65.78 96.33L66.84 96.74L67.94 97.13L69.08 97.48L70.26 97.81L71.46 98.1L72.69 98.37L73.93 98.59L75.19 98.78L76.45 98.92L77.71 99.02L78.97 99.07L80.22 99.06L81.46 98.99L82.68 98.85L83.84 98.64L84.98 98.37L86.12 98.05L87.25 97.68L88.37 97.25L89.48 96.78L90.57 96.26L91.65 95.69L92.7 95.06L93.73 94.39L94.73 93.67L95.7 92.89L96.63 92.05L97.52 91.16L98.36 90.21L99.13 89.22L99.81 88.19L100.44 87.13L101.03 86.02L101.58 84.87L102.09 83.68L102.56 82.44L102.98 81.17L103.35 79.87L103.66 78.54L103.92 77.17L104.11 75.79L104.24 74.37L104.29 72.94L104.26 71.49L104.14 70.03L103.92 68.57L103.59 67.15L103.18 65.74L102.7 64.35L102.15 62.98L101.54 61.62L100.87 60.27L100.16 58.94L99.39 57.61L98.58 56.31L97.73 55.02L96.84 53.75L95.92 52.5L94.97 51.27L94 50.07L93 48.89L91.95 47.71L90.75 46.56L89.48 45.45L88.17 44.39L86.83 43.39L85.47 42.43L84.1 41.5L82.72 40.6L81.34 39.72L79.96 38.85L78.6 38L77.25 37.16L75.93 36.32L74.65 35.48L73.4 34.64L72.2 33.79L71.03 32.92L69.84 32L68.61 31.01L67.36 29.98L66.09 28.91L64.81 27.83L63.53 26.73L62.26 25.63L61.01 24.53L59.77 23.45L58.57 22.39L57.39 21.36L56.26 20.36L55.18 19.41L54.15 18.52L53.18 17.69L52.29 16.94L51.54 16.26L50.9 15.65L50.32 15.09L49.8 14.57L49.33 14.09L48.89 13.63L48.48 13.2L48.07 12.78L47.65 12.36L47.22 11.94L46.77 11.53L46.28 11.12L45.76 10.71L45.2 10.31L44.59 9.93L43.95 9.55L43.3 9.2L42.64 8.85L41.96 8.51L41.25 8.18L40.53 7.86L39.79 7.55L39.04 7.26L38.27 6.98L37.5 6.73L36.71 6.5L35.91 6.31L35.1 6.14L34.29 6.01L33.47 5.91L32.64 5.86L31.81 5.86L30.98 5.91L30.17 6.01L29.36 6.15L28.57 6.34L27.8 6.56L27.04 6.81L26.29 7.08L25.55 7.38L24.83 7.69L24.12 8.02L23.43 8.36L22.75 8.71L22.08 9.06L21.43 9.42L20.8 9.77L20.16 10.13L19.5 10.52L18.83 10.94L18.18 11.39L17.53 11.85L16.9 12.33L16.28 12.82L15.68 13.31L15.08 13.8L14.51 14.29L13.95 14.77L13.4 15.24L12.88 15.69L12.38 16.13L11.9 16.53L11.45 16.91L11.01 17.27L10.56 17.64L10.11 18.02L9.69 18.4L9.3 18.77L8.93 19.13L8.59 19.47L8.27 19.79L7.97 20.08L7.69 20.35L7.44 20.58L7.21 20.77L7.01 20.93L6.84 21.05L6.72 21.13L6.63 21.18L6.57 21.21L6.53 21.23L6.48 21.25L6.38 21.24L6.25 21.2L6.09 21.12L5.91 21.01L5.72 20.87L5.51 20.69L5.31 20.49L5.1 20.27L4.9 20.04L4.7 19.8L4.51 19.55L4.33 19.3L4.16 19.05L4.01 18.84L3.9 18.64L3.8 18.42L3.71 18.17L3.62 17.89L3.55 17.58L3.48 17.26L3.41 16.93L3.36 16.6L3.31 16.27L3.27 15.94L3.23 15.63L3.19 15.33L3.15 15.05L3.12 14.79L3.08 14.56L3.04 14.37Z\"/></g><path d=\"M50 33C56 39.5 57.4 47 53 55L47 55C42.6 47 44 39.5 50 33Z\"/><path d=\"M48.5 54H51.5V70H48.5Z\"/></g>","irek":"<path d=\"M8 36L22 20L36 36L50 20L64 36L78 20L92 36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linejoin=\"miter\" stroke-linecap=\"butt\"/><path d=\"M8 58L22 42L36 58L50 42L64 58L78 42L92 58\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linejoin=\"miter\" stroke-linecap=\"butt\"/><path d=\"M8 80L22 64L36 80L50 64L64 80L78 64L92 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linejoin=\"miter\" stroke-linecap=\"butt\"/>","botakoz":"<path d=\"M50 20L90 50L50 80L10 50Z\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path class=\"cut\" d=\"M50 38L72 50L50 62L28 50Z\" stroke=\"var(--paper)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"5.5\"/>","tortqulaq":"<g transform=\"rotate(0 50 50)\"><path d=\"M54 51.98L53.97 51.22L53.94 50.45L53.9 49.7L53.85 48.95L53.8 48.22L53.75 47.5L53.69 46.79L53.63 46.09L53.56 45.4L53.49 44.72L53.42 44.04L53.35 43.37L53.28 42.7L53.21 42.04L53.14 41.38L53.07 40.72L53 40.06L52.94 39.4L52.87 38.74L52.81 38.07L52.76 37.41L52.71 36.73L52.66 36.05L52.62 35.37L52.58 34.67L52.55 33.97L52.52 33.25L52.51 32.53L52.5 31.79L52.5 31.03L52.51 30.26L52.52 29.47L52.55 28.67L52.59 27.84L52.63 27L52.69 26.14L52.77 25.25L52.85 24.34L52.95 23.4L53.06 22.44L53.14 21.7L53.26 21.15L53.45 20.62L53.69 20.13L53.99 19.67L54.33 19.25L54.71 18.89L55.13 18.57L55.57 18.31L56.04 18.11L56.52 17.96L57.01 17.87L57.5 17.84L57.99 17.87L58.46 17.95L58.91 18.09L59.33 18.27L59.73 18.5L60.09 18.77L60.41 19.08L60.69 19.41L60.92 19.77L61.11 20.15L61.25 20.54L61.34 20.94L61.39 21.35L61.38 21.74L61.33 22.13L61.24 22.5L61.11 22.85L60.94 23.18L60.73 23.48L60.5 23.75L60.24 23.99L59.96 24.19L59.67 24.35L59.36 24.48L59.05 24.56L58.74 24.61L58.43 24.62L58.12 24.6L57.83 24.54L57.56 24.45L57.3 24.33L57.06 24.19L56.85 24.02L56.67 23.83L56.51 23.63L56.38 23.42L56.27 23.2L56.2 22.97L56.16 22.75L56.14 22.52L56.15 22.31L56.18 22.1L56.23 21.9L56.31 21.72L56.4 21.56L56.51 21.41L56.63 21.28L56.75 21.17L56.89 21.07L57.03 21L57.17 20.95L57.3 20.91L57.44 20.9L57.57 20.89L57.69 20.9L57.8 20.93L57.98 21.01L59.5 18.42L59.17 18.21L58.72 17.99L58.24 17.83L57.73 17.73L57.21 17.69L56.67 17.71L56.12 17.81L55.58 17.97L55.06 18.21L54.56 18.51L54.08 18.88L53.65 19.31L53.27 19.8L52.95 20.35L52.69 20.93L52.49 21.56L52.38 22.22L52.34 22.9L52.39 23.59L52.52 24.28L52.73 24.96L53.03 25.62L53.42 26.25L53.88 26.83L54.42 27.37L55.03 27.84L55.7 28.25L56.43 28.58L57.2 28.82L58.01 28.97L58.83 29.02L59.68 28.97L60.52 28.83L61.35 28.58L62.15 28.22L62.92 27.77L63.64 27.23L64.29 26.59L64.88 25.87L65.38 25.08L65.79 24.22L66.1 23.31L66.3 22.36L66.39 21.38L66.36 20.39L66.21 19.39L65.94 18.4L65.55 17.45L65.05 16.53L64.44 15.67L63.72 14.88L62.9 14.18L62 13.56L61.02 13.06L59.97 12.67L58.88 12.4L57.75 12.26L56.6 12.25L55.44 12.38L54.3 12.65L53.18 13.06L52.11 13.6L51.1 14.26L50.17 15.05L49.33 15.96L48.59 16.96L47.97 18.06L47.48 19.23L47.13 20.46L46.94 21.56L46.78 22.58L46.62 23.57L46.49 24.54L46.36 25.5L46.25 26.43L46.15 27.34L46.06 28.23L45.99 29.11L45.92 29.96L45.87 30.8L45.82 31.63L45.78 32.44L45.75 33.23L45.73 34.01L45.72 34.78L45.71 35.53L45.71 36.28L45.71 37.01L45.72 37.73L45.73 38.45L45.75 39.15L45.77 39.85L45.79 40.54L45.81 41.22L45.84 41.9L45.86 42.57L45.89 43.24L45.92 43.9L45.94 44.57L45.96 45.23L45.98 45.89L46 46.55L46.02 47.21L46.03 47.88L46.04 48.55L46.04 49.23L46.04 49.91L46.03 50.6L46.02 51.29L46 52.02Z\"/></g><g transform=\"rotate(90 50 50)\"><path d=\"M54 51.98L53.97 51.22L53.94 50.45L53.9 49.7L53.85 48.95L53.8 48.22L53.75 47.5L53.69 46.79L53.63 46.09L53.56 45.4L53.49 44.72L53.42 44.04L53.35 43.37L53.28 42.7L53.21 42.04L53.14 41.38L53.07 40.72L53 40.06L52.94 39.4L52.87 38.74L52.81 38.07L52.76 37.41L52.71 36.73L52.66 36.05L52.62 35.37L52.58 34.67L52.55 33.97L52.52 33.25L52.51 32.53L52.5 31.79L52.5 31.03L52.51 30.26L52.52 29.47L52.55 28.67L52.59 27.84L52.63 27L52.69 26.14L52.77 25.25L52.85 24.34L52.95 23.4L53.06 22.44L53.14 21.7L53.26 21.15L53.45 20.62L53.69 20.13L53.99 19.67L54.33 19.25L54.71 18.89L55.13 18.57L55.57 18.31L56.04 18.11L56.52 17.96L57.01 17.87L57.5 17.84L57.99 17.87L58.46 17.95L58.91 18.09L59.33 18.27L59.73 18.5L60.09 18.77L60.41 19.08L60.69 19.41L60.92 19.77L61.11 20.15L61.25 20.54L61.34 20.94L61.39 21.35L61.38 21.74L61.33 22.13L61.24 22.5L61.11 22.85L60.94 23.18L60.73 23.48L60.5 23.75L60.24 23.99L59.96 24.19L59.67 24.35L59.36 24.48L59.05 24.56L58.74 24.61L58.43 24.62L58.12 24.6L57.83 24.54L57.56 24.45L57.3 24.33L57.06 24.19L56.85 24.02L56.67 23.83L56.51 23.63L56.38 23.42L56.27 23.2L56.2 22.97L56.16 22.75L56.14 22.52L56.15 22.31L56.18 22.1L56.23 21.9L56.31 21.72L56.4 21.56L56.51 21.41L56.63 21.28L56.75 21.17L56.89 21.07L57.03 21L57.17 20.95L57.3 20.91L57.44 20.9L57.57 20.89L57.69 20.9L57.8 20.93L57.98 21.01L59.5 18.42L59.17 18.21L58.72 17.99L58.24 17.83L57.73 17.73L57.21 17.69L56.67 17.71L56.12 17.81L55.58 17.97L55.06 18.21L54.56 18.51L54.08 18.88L53.65 19.31L53.27 19.8L52.95 20.35L52.69 20.93L52.49 21.56L52.38 22.22L52.34 22.9L52.39 23.59L52.52 24.28L52.73 24.96L53.03 25.62L53.42 26.25L53.88 26.83L54.42 27.37L55.03 27.84L55.7 28.25L56.43 28.58L57.2 28.82L58.01 28.97L58.83 29.02L59.68 28.97L60.52 28.83L61.35 28.58L62.15 28.22L62.92 27.77L63.64 27.23L64.29 26.59L64.88 25.87L65.38 25.08L65.79 24.22L66.1 23.31L66.3 22.36L66.39 21.38L66.36 20.39L66.21 19.39L65.94 18.4L65.55 17.45L65.05 16.53L64.44 15.67L63.72 14.88L62.9 14.18L62 13.56L61.02 13.06L59.97 12.67L58.88 12.4L57.75 12.26L56.6 12.25L55.44 12.38L54.3 12.65L53.18 13.06L52.11 13.6L51.1 14.26L50.17 15.05L49.33 15.96L48.59 16.96L47.97 18.06L47.48 19.23L47.13 20.46L46.94 21.56L46.78 22.58L46.62 23.57L46.49 24.54L46.36 25.5L46.25 26.43L46.15 27.34L46.06 28.23L45.99 29.11L45.92 29.96L45.87 30.8L45.82 31.63L45.78 32.44L45.75 33.23L45.73 34.01L45.72 34.78L45.71 35.53L45.71 36.28L45.71 37.01L45.72 37.73L45.73 38.45L45.75 39.15L45.77 39.85L45.79 40.54L45.81 41.22L45.84 41.9L45.86 42.57L45.89 43.24L45.92 43.9L45.94 44.57L45.96 45.23L45.98 45.89L46 46.55L46.02 47.21L46.03 47.88L46.04 48.55L46.04 49.23L46.04 49.91L46.03 50.6L46.02 51.29L46 52.02Z\"/></g><g transform=\"rotate(180 50 50)\"><path d=\"M54 51.98L53.97 51.22L53.94 50.45L53.9 49.7L53.85 48.95L53.8 48.22L53.75 47.5L53.69 46.79L53.63 46.09L53.56 45.4L53.49 44.72L53.42 44.04L53.35 43.37L53.28 42.7L53.21 42.04L53.14 41.38L53.07 40.72L53 40.06L52.94 39.4L52.87 38.74L52.81 38.07L52.76 37.41L52.71 36.73L52.66 36.05L52.62 35.37L52.58 34.67L52.55 33.97L52.52 33.25L52.51 32.53L52.5 31.79L52.5 31.03L52.51 30.26L52.52 29.47L52.55 28.67L52.59 27.84L52.63 27L52.69 26.14L52.77 25.25L52.85 24.34L52.95 23.4L53.06 22.44L53.14 21.7L53.26 21.15L53.45 20.62L53.69 20.13L53.99 19.67L54.33 19.25L54.71 18.89L55.13 18.57L55.57 18.31L56.04 18.11L56.52 17.96L57.01 17.87L57.5 17.84L57.99 17.87L58.46 17.95L58.91 18.09L59.33 18.27L59.73 18.5L60.09 18.77L60.41 19.08L60.69 19.41L60.92 19.77L61.11 20.15L61.25 20.54L61.34 20.94L61.39 21.35L61.38 21.74L61.33 22.13L61.24 22.5L61.11 22.85L60.94 23.18L60.73 23.48L60.5 23.75L60.24 23.99L59.96 24.19L59.67 24.35L59.36 24.48L59.05 24.56L58.74 24.61L58.43 24.62L58.12 24.6L57.83 24.54L57.56 24.45L57.3 24.33L57.06 24.19L56.85 24.02L56.67 23.83L56.51 23.63L56.38 23.42L56.27 23.2L56.2 22.97L56.16 22.75L56.14 22.52L56.15 22.31L56.18 22.1L56.23 21.9L56.31 21.72L56.4 21.56L56.51 21.41L56.63 21.28L56.75 21.17L56.89 21.07L57.03 21L57.17 20.95L57.3 20.91L57.44 20.9L57.57 20.89L57.69 20.9L57.8 20.93L57.98 21.01L59.5 18.42L59.17 18.21L58.72 17.99L58.24 17.83L57.73 17.73L57.21 17.69L56.67 17.71L56.12 17.81L55.58 17.97L55.06 18.21L54.56 18.51L54.08 18.88L53.65 19.31L53.27 19.8L52.95 20.35L52.69 20.93L52.49 21.56L52.38 22.22L52.34 22.9L52.39 23.59L52.52 24.28L52.73 24.96L53.03 25.62L53.42 26.25L53.88 26.83L54.42 27.37L55.03 27.84L55.7 28.25L56.43 28.58L57.2 28.82L58.01 28.97L58.83 29.02L59.68 28.97L60.52 28.83L61.35 28.58L62.15 28.22L62.92 27.77L63.64 27.23L64.29 26.59L64.88 25.87L65.38 25.08L65.79 24.22L66.1 23.31L66.3 22.36L66.39 21.38L66.36 20.39L66.21 19.39L65.94 18.4L65.55 17.45L65.05 16.53L64.44 15.67L63.72 14.88L62.9 14.18L62 13.56L61.02 13.06L59.97 12.67L58.88 12.4L57.75 12.26L56.6 12.25L55.44 12.38L54.3 12.65L53.18 13.06L52.11 13.6L51.1 14.26L50.17 15.05L49.33 15.96L48.59 16.96L47.97 18.06L47.48 19.23L47.13 20.46L46.94 21.56L46.78 22.58L46.62 23.57L46.49 24.54L46.36 25.5L46.25 26.43L46.15 27.34L46.06 28.23L45.99 29.11L45.92 29.96L45.87 30.8L45.82 31.63L45.78 32.44L45.75 33.23L45.73 34.01L45.72 34.78L45.71 35.53L45.71 36.28L45.71 37.01L45.72 37.73L45.73 38.45L45.75 39.15L45.77 39.85L45.79 40.54L45.81 41.22L45.84 41.9L45.86 42.57L45.89 43.24L45.92 43.9L45.94 44.57L45.96 45.23L45.98 45.89L46 46.55L46.02 47.21L46.03 47.88L46.04 48.55L46.04 49.23L46.04 49.91L46.03 50.6L46.02 51.29L46 52.02Z\"/></g><g transform=\"rotate(270 50 50)\"><path d=\"M54 51.98L53.97 51.22L53.94 50.45L53.9 49.7L53.85 48.95L53.8 48.22L53.75 47.5L53.69 46.79L53.63 46.09L53.56 45.4L53.49 44.72L53.42 44.04L53.35 43.37L53.28 42.7L53.21 42.04L53.14 41.38L53.07 40.72L53 40.06L52.94 39.4L52.87 38.74L52.81 38.07L52.76 37.41L52.71 36.73L52.66 36.05L52.62 35.37L52.58 34.67L52.55 33.97L52.52 33.25L52.51 32.53L52.5 31.79L52.5 31.03L52.51 30.26L52.52 29.47L52.55 28.67L52.59 27.84L52.63 27L52.69 26.14L52.77 25.25L52.85 24.34L52.95 23.4L53.06 22.44L53.14 21.7L53.26 21.15L53.45 20.62L53.69 20.13L53.99 19.67L54.33 19.25L54.71 18.89L55.13 18.57L55.57 18.31L56.04 18.11L56.52 17.96L57.01 17.87L57.5 17.84L57.99 17.87L58.46 17.95L58.91 18.09L59.33 18.27L59.73 18.5L60.09 18.77L60.41 19.08L60.69 19.41L60.92 19.77L61.11 20.15L61.25 20.54L61.34 20.94L61.39 21.35L61.38 21.74L61.33 22.13L61.24 22.5L61.11 22.85L60.94 23.18L60.73 23.48L60.5 23.75L60.24 23.99L59.96 24.19L59.67 24.35L59.36 24.48L59.05 24.56L58.74 24.61L58.43 24.62L58.12 24.6L57.83 24.54L57.56 24.45L57.3 24.33L57.06 24.19L56.85 24.02L56.67 23.83L56.51 23.63L56.38 23.42L56.27 23.2L56.2 22.97L56.16 22.75L56.14 22.52L56.15 22.31L56.18 22.1L56.23 21.9L56.31 21.72L56.4 21.56L56.51 21.41L56.63 21.28L56.75 21.17L56.89 21.07L57.03 21L57.17 20.95L57.3 20.91L57.44 20.9L57.57 20.89L57.69 20.9L57.8 20.93L57.98 21.01L59.5 18.42L59.17 18.21L58.72 17.99L58.24 17.83L57.73 17.73L57.21 17.69L56.67 17.71L56.12 17.81L55.58 17.97L55.06 18.21L54.56 18.51L54.08 18.88L53.65 19.31L53.27 19.8L52.95 20.35L52.69 20.93L52.49 21.56L52.38 22.22L52.34 22.9L52.39 23.59L52.52 24.28L52.73 24.96L53.03 25.62L53.42 26.25L53.88 26.83L54.42 27.37L55.03 27.84L55.7 28.25L56.43 28.58L57.2 28.82L58.01 28.97L58.83 29.02L59.68 28.97L60.52 28.83L61.35 28.58L62.15 28.22L62.92 27.77L63.64 27.23L64.29 26.59L64.88 25.87L65.38 25.08L65.79 24.22L66.1 23.31L66.3 22.36L66.39 21.38L66.36 20.39L66.21 19.39L65.94 18.4L65.55 17.45L65.05 16.53L64.44 15.67L63.72 14.88L62.9 14.18L62 13.56L61.02 13.06L59.97 12.67L58.88 12.4L57.75 12.26L56.6 12.25L55.44 12.38L54.3 12.65L53.18 13.06L52.11 13.6L51.1 14.26L50.17 15.05L49.33 15.96L48.59 16.96L47.97 18.06L47.48 19.23L47.13 20.46L46.94 21.56L46.78 22.58L46.62 23.57L46.49 24.54L46.36 25.5L46.25 26.43L46.15 27.34L46.06 28.23L45.99 29.11L45.92 29.96L45.87 30.8L45.82 31.63L45.78 32.44L45.75 33.23L45.73 34.01L45.72 34.78L45.71 35.53L45.71 36.28L45.71 37.01L45.72 37.73L45.73 38.45L45.75 39.15L45.77 39.85L45.79 40.54L45.81 41.22L45.84 41.9L45.86 42.57L45.89 43.24L45.92 43.9L45.94 44.57L45.96 45.23L45.98 45.89L46 46.55L46.02 47.21L46.03 47.88L46.04 48.55L46.04 49.23L46.04 49.91L46.03 50.6L46.02 51.29L46 52.02Z\"/></g><path d=\"M50 40L60 50L50 60L40 50Z\"/>"};
+
+/* ---------- data ---------- */
+var OY=[
+ {id:'qoshqar',name:'Қошқармүйіз',meaning:'Қайрат, ерлік, байлық, молшылық',desc:'Екі жаққа иірілген мүйіз; ортасында қойдың тұмсығы мен құлағы бар.',group:'horn',use:['kilem','alasha','tekemet','syrmaq','qorjyn']},
+ {id:'synar',name:'Сыңармүйіз',meaning:'Бір мүйіз: қошқармүйіздің бір жағы',desc:'Қошқармүйіздің тек бір жағы: жалғыз мүйіз.',group:'horn',use:['kilem','tekemet','syrmaq']},
+ {id:'qos',name:'Қосмүйіз',meaning:'Қос мүйіз: мал басының өсімі, береке',desc:'Екі мүйіз қатар тұрады; қойдың тұмсығы мен құлағы салынбайды.',group:'horn',use:['kilem','tekemet','alasha']},
+ {id:'tumar',name:'Тұмарша',meaning:'Тіл көзден, кесір-кесапаттан сақтау',desc:'Үшбұрыш пішінді: үш кішкене үшбұрыштан тұрады.',group:'amulet',use:['kilem','tekemet']},
+ {id:'qanat',name:'Құсқанат',meaning:'Қанатын жайған құс: еркіндік, самғау',desc:'Екі жаққа жайылған қанат: ұштары шиыршықпен аяқталады, ортасында ромбылар мен жапырақ тәрізді төбесі бар.',group:'body',use:['kilem','tekemet']},
+ {id:'tabany',name:'Түйетабан',meaning:'Түйенің ізі: жол, төзімділік',desc:'Жүрек тәрізді пішін: жоғарыда айқасқан иір сызықтар, төменде екі шиыршық, ортасында жапырақ.',group:'body',use:['kilem','alasha']},
+ {id:'irek',name:'Ирек',meaning:'Су: өмір нәрі, тіршілік көзі',desc:'Түзу сызықтардың сынықтарынан жасалған зигзаг қатарлары.',group:'nature',use:['kilem','alasha']},
+ {id:'tortqulaq',name:'Төртқұлақ',meaning:'Ежелгі ою: төрт тарапқа тараған береке',desc:'Ортасы айқас, төрт тармағының ұшына мүйіз өрнегі қойылған.',group:'geom',use:['kilem','tuskiiz']},
+ {id:'botakoz',name:'Ботакөз',meaning:'Бота көзіндей мөлдір сұлулық',desc:'Бота көзіне ұқсаған дөңгелектенген ромб.',group:'body',use:['oramal','kilem','tekemet']}
+];
+var BYID={};OY.forEach(function(o){BYID[o.id]=o;});
+var PROD={
+ kilem:{name:'Кілем',svg:'<rect x="14" y="22" width="72" height="52" rx="2"/><rect x="24" y="31" width="52" height="34"/><path d="M50 36 62 48 50 60 38 48Z"/><path d="M22 74v9M34 74v9M46 74v9M58 74v9M70 74v9M80 74v9M22 22v-8M34 22v-8M46 22v-8M58 22v-8M70 22v-8M80 22v-8"/>'},
+ tekemet:{name:'Текемет',svg:'<rect x="12" y="28" width="76" height="44" rx="9"/><circle cx="50" cy="50" r="14"/><path d="M50 36v28M36 50h28"/>'},
+ syrmaq:{name:'Сырмақ',svg:'<rect x="14" y="20" width="72" height="60" rx="3"/><path d="M14 40H86M14 60H86M38 20V80M62 20V80" stroke-dasharray="5 4"/>'},
+ tuskiiz:{name:'Тұскиіз',svg:'<path d="M12 14H88"/><path d="M22 14V70H78V14"/><path d="M50 26 64 42 50 58 36 42Z"/><path d="M26 70v14M38 70v14M50 70v14M62 70v14M74 70v14"/>'},
+ alasha:{name:'Алаша',svg:'<rect x="14" y="26" width="72" height="48" rx="2"/><path d="M14 38H86M14 50H86M14 62H86"/><path d="M22 74v9M36 74v9M50 74v9M64 74v9M78 74v9"/>'},
+ qorjyn:{name:'Қоржын',svg:'<rect x="10" y="36" width="32" height="44" rx="4"/><rect x="58" y="36" width="32" height="44" rx="4"/><path d="M42 46H58M10 36Q50 8 90 36"/>'},
+ oramal:{name:'Орамал',svg:'<path d="M50 10 90 50 50 90 10 50Z"/><path d="M50 26 74 50 50 74 26 50Z"/><circle cx="50" cy="50" r="4"/>'}
+};
+var PRODIDS=Object.keys(PROD);
+var PRAISE=['Жарайсың!','Өте жақсы!','Тамаша!','Керемет!','Баракелді!'];
+var THEME=[
+ {pat:['qoshqar','botakoz'],pc:'#c8333a',cut:'#ffe3a0',strip:'#8a1f24',op:.13},
+ {pat:['botakoz','tabany'],pc:'#ffffff',cut:'#bfe0f4',strip:'#174a7c',op:.34},
+ {pat:['qoshqar','qanat'],pc:'#ffffff',cut:'#f8bcad',strip:'#8a1f24',op:.32},
+ {pat:['tumar','irek'],pc:'#ffffff',cut:'#bfe7c4',strip:'#1d5c3c',op:.34},
+ {pat:['tortqulaq','synar'],pc:'#5a2150',cut:'#f0cc78',strip:'#5a2150',op:.14}
+];
+var LEVELS=[
+ {name:'Оюды таны',sub:'Суретке қарап, оюдың атауын тап.',c:'#2477b8',o:'botakoz'},
+ {name:'Сәйкестендір',sub:'Оюды атауына және мағынасына сүйреп апар.',c:'#c8333a',o:'qoshqar'},
+ {name:'Оюды құрастыр',sub:'Бөліктерден түпнұсқа оюды қалпына келтір.',c:'#3c9a5f',o:'tumar'},
+ {name:'Білгір оюшы',sub:'Күрделі сұрақтар: ою мен бұйым.',c:'#8a3a7a',o:'tortqulaq'}
+];
+
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s);};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a,n){return shuf(a).slice(0,n);}
+function praise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)];}
+function orn(id,vb){return '<svg class="orn" viewBox="'+(vb||'0 0 100 100')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ою-өрнек"><g fill="currentColor">'+ORN_INNER[id]+'</g></svg>';}
+function ornPart(id,i,n){var s=100/n,c=i%n,r=Math.floor(i/n);return orn(id,(c*s)+' '+(r*s)+' '+s+' '+s);}
+function prodIco(id,cls){return '<svg class="pico '+(cls||'')+'" viewBox="0 0 100 100" aria-hidden="true">'+PROD[id].svg+'</svg>';}
+var STAR='<svg viewBox="0 0 24 24" class="%C" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+function stars(n){var s='<span class="stars" role="img" aria-label="'+n+' жұлдыз, 3-тен">';for(var i=0;i<3;i++)s+=STAR.replace('%C',i<n?'on':'off');return s+'</span>';}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* ---------- theme & patterns ---------- */
+var cache={};
+function dUrl(svg){return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';}
+function tileSvg(ids,size,w,h,pos,color,cut,op){
+  var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><style>.cut{fill:'+cut+'}.cutl{stroke:'+cut+'}</style><g opacity="'+op+'" color="'+color+'" fill="'+color+'">';
+  ids.forEach(function(id,k){s+='<svg x="'+pos[k][0]+'" y="'+pos[k][1]+'" width="'+size+'" height="'+size+'" viewBox="0 0 100 100">'+ORN_INNER[id]+'</svg>';});
+  return s+'</g></svg>';
+}
+function theme(k){
+  var app=$('#app');app.className='lv'+k;
+  if(!cache[k]){var t=THEME[k];
+    cache[k]={pat:dUrl(tileSvg(t.pat,58,170,170,[[14,14],[99,99]],t.pc,t.cut,t.op)),
+              strip:dUrl(tileSvg(['qoshqar','botakoz'],32,96,44,[[8,6],[56,6]],'#f2c14e',t.strip,1))};}
+  app.style.setProperty('--pat',cache[k].pat);
+  app.style.setProperty('--stripPat',cache[k].strip);
+}
+
+/* ---------- state ---------- */
+var KEY='oyu-alemi-v1';
+var S={name:'',lv:[0,1,2,3].map(function(){return {stars:0,best:0,passed:false};})};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.lv&&p.lv.length===4){S=p;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var run=null;
+
+/* ---------- timer ---------- */
+var T=null;
+function stopTimer(){if(T){clearInterval(T.id);T=null;}}
+function timeLeft(){return T?Math.max(0,T.sec-(performance.now()-T.t0)/1000):0;}
+function startTimer(sec,onEnd){
+  stopTimer();
+  var st={sec:sec,t0:performance.now()};
+  function tick(){
+    var left=Math.max(0,sec-(performance.now()-st.t0)/1000);
+    var tb=$('#tb'),tt=$('#tt');
+    if(tb){tb.style.width=(100*left/sec)+'%';tb.parentNode.classList.toggle('low',left<=5);}
+    if(tt)tt.textContent=Math.ceil(left);
+    if(left<=0){stopTimer();onEnd();}
+  }
+  st.id=setInterval(tick,100);T=st;tick();
+}
+
+/* ---------- toast ---------- */
+var toastEl=null,toastT=null;
+function toast(ok,html,ms){
+  if(toastEl){toastEl.remove();clearTimeout(toastT);}
+  var d=document.createElement('div');d.className='toast '+(ok?'ok':'bad');d.setAttribute('role','status');d.innerHTML=html;
+  d.onclick=function(){d.remove();};
+  document.body.appendChild(d);toastEl=d;toastT=setTimeout(function(){d.remove();},ms||4500);
+}
+function clearToast(){if(toastEl){toastEl.remove();toastEl=null;}}
+
+/* ---------- drag and drop (pointer events + tap to select) ---------- */
+function dnd(root,onDrop){
+  var sel=null,d=null;
+  function clearSel(){if(sel){sel.classList.remove('sel');sel=null;}}
+  function under(x,y){var e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('.slot'):null;}
+  root.addEventListener('pointerdown',function(e){
+    var t=e.target.closest('.drag');
+    if(!t||t.classList.contains('locked')||!root.contains(t))return;
+    e.preventDefault();
+    d={el:t,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId,over:null,w:0,h:0};
+    try{t.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  root.addEventListener('pointermove',function(e){
+    if(!d||e.pointerId!==d.id)return;
+    if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){
+      d.moved=true;
+      var r=d.el.getBoundingClientRect();
+      var g=d.el.cloneNode(true);g.classList.add('dragghost');g.classList.remove('sel');
+      g.style.width=r.width+'px';g.style.height=r.height+'px';
+      document.body.appendChild(g);d.ghost=g;d.w=r.width;d.h=r.height;
+      d.el.classList.add('lifting');
+    }
+    if(d.moved){
+      d.ghost.style.left=(e.clientX-d.w/2)+'px';d.ghost.style.top=(e.clientY-d.h/2)+'px';
+      var s=under(e.clientX,e.clientY);
+      if(d.over&&d.over!==s)d.over.classList.remove('over');
+      if(s&&!s.classList.contains('filled'))s.classList.add('over');
+      d.over=s;
+    }
+  });
+  function end(e,cancel){
+    if(!d||e.pointerId!==d.id)return;
+    var x=d;d=null;
+    try{x.el.releasePointerCapture(e.pointerId);}catch(_){}
+    if(x.over)x.over.classList.remove('over');
+    x.el.classList.remove('lifting');
+    if(x.ghost)x.ghost.remove();
+    if(cancel)return;
+    if(x.moved){var s=under(e.clientX,e.clientY);clearSel();if(s&&!s.classList.contains('filled'))onDrop(x.el,s);}
+    else if(sel===x.el){clearSel();}
+    else{clearSel();sel=x.el;sel.classList.add('sel');}
+  }
+  root.addEventListener('pointerup',function(e){end(e,false);});
+  root.addEventListener('pointercancel',function(e){end(e,true);});
+  root.addEventListener('click',function(e){
+    var s=e.target.closest('.slot');
+    if(s&&sel&&!s.classList.contains('filled')){var t=sel;clearSel();onDrop(t,s);}
+  });
+}
+
+/* ---------- screens: shell ---------- */
+function shell(i){
+  theme(i+1);window.scrollTo(0,0);clearToast();
+  $('#stage').innerHTML=
+   '<div class="hud"><button class="btn ghost" id="back" type="button">‹ Мәзір</button>'+
+   '<div class="ttl">'+(i+1)+'-деңгей · '+LEVELS[i].name+'</div>'+
+   '<div class="pill">Ұпай <b id="sc">0</b></div></div>'+
+   '<div class="timer" aria-label="Уақыт"><div class="tbar"><i id="tb"></i></div><span id="tt">--</span><small>сек</small></div>'+
+   '<div class="prog" id="pg"></div><section id="play"></section>';
+  $('#back').onclick=function(){stopTimer();home();};
+}
+function updScore(){var e=$('#sc');if(e)e.textContent=run.score;}
+function prog(cur,n,label){
+  var s='';for(var k=0;k<n;k++)s+='<i class="'+(k<cur?'done':k===cur?'cur':'')+'"></i>';
+  $('#pg').innerHTML=s+'<em>'+(label||((cur+1)+' / '+n))+'</em>';
+}
+
+/* ---------- home ---------- */
+var YURT='<svg class="yurt" viewBox="0 0 132 92" aria-hidden="true"><path d="M8 84H124" stroke="#a8730a" stroke-width="4" stroke-linecap="round"/><rect x="24" y="54" width="84" height="30" fill="#fff" stroke="#2b1b12" stroke-width="3"/><path d="M24 54l14 30M38 54l14 30M52 54l14 30M66 54l14 30M80 54l14 30M94 54l14 30M108 54L94 84M94 54L80 84M80 54L66 84M66 54L52 84M52 54L38 84M38 54L24 84" stroke="#e3a72f" stroke-width="1.6"/><path d="M14 56Q66 -12 118 56Z" fill="#fffaf0" stroke="#2b1b12" stroke-width="3" stroke-linejoin="round"/><path d="M20 50Q66 -6 112 50" fill="none" stroke="#c8333a" stroke-width="5"/><rect x="24" y="52" width="84" height="6" fill="#2477b8" stroke="#2b1b12" stroke-width="2"/><rect x="56" y="62" width="20" height="22" fill="#c8333a" stroke="#2b1b12" stroke-width="2.5"/><path d="M66 62V84" stroke="#f2c14e" stroke-width="2"/><circle cx="66" cy="14" r="5" fill="#e3a72f" stroke="#2b1b12" stroke-width="2"/></svg>';
+function unlocked(k){return k===0||S.lv[k-1].passed;}
+function allPassed(){return S.lv.every(function(l){return l.passed;});}
+function home(){
+  stopTimer();clearToast();theme(0);window.scrollTo(0,0);run=null;
+  var st=S.lv.reduce(function(a,l){return a+l.stars;},0),tot=S.lv.reduce(function(a,l){return a+l.best;},0),all=allPassed();
+  var rank=all?'Ұлттық ою-өрнек білгірі':st>=8?'Шебер оюшы':st>=4?'Жас оюшы':'Оюшы шәкірт';
+  var cards=LEVELS.map(function(L,k){
+    var open=unlocked(k),l=S.lv[k];
+    return '<button type="button" class="lvcard" data-k="'+k+'" style="--c:'+L.c+'"'+(open?'':' disabled')+'>'+
+      '<span class="ico">'+orn(L.o)+'</span><h3>'+(k+1)+'-деңгей. «'+L.name+'»</h3><span class="sub">'+L.sub+'</span>'+
+      '<span class="foot">'+stars(l.stars)+'<span>'+(open?(l.passed?'Ең жақсы: '+l.best+' ұпай':'Бастауға болады'):'Алдыңғы деңгейден өт')+'</span></span></button>';
+  }).join('');
+  $('#stage').innerHTML=
+   '<header class="hero">'+YURT+'<div class="txt"><p class="eyebrow">Ою-өрнекті АКТ технологиясы арқылы дәріптеу</p><h1>Ою-өрнек әлемі</h1>'+
+   '<p class="lead">Қазақтың ұлттық оюларын танып, атауын, мағынасын және қай бұйымда қолданылатынын ойнап үйрен.</p></div></header>'+
+   '<div class="panel"><label class="stat"><small>Ойыншының аты</small><input id="pname" type="text" maxlength="24" autocomplete="off" placeholder="Атыңды жаз" value="'+S.name.replace(/"/g,'&quot;')+'"></label>'+
+   '<div class="stat"><small>Жұлдыз</small><b>'+st+' / 12</b></div><div class="stat"><small>Жалпы ұпай</small><b>'+tot+'</b></div>'+
+   '<div class="stat rank"><small>Атағың</small><b>'+rank+'</b></div></div>'+
+   '<div class="lvgrid">'+cards+'</div>'+
+   '<div class="links"><button class="btn ghost" id="album" type="button">Оюлар альбомы</button>'+(all?'<button class="btn" id="certb" type="button">Атағымды көру</button>':'')+
+   '<span id="rs"><button class="linkbtn" id="reset" type="button">Нәтижені тазалау</button></span></div>';
+  $('#pname').oninput=function(){S.name=this.value.trim();save();};
+  [].forEach.call(document.querySelectorAll('.lvcard'),function(b){b.onclick=function(){startLevel(+b.dataset.k);};});
+  $('#album').onclick=album;
+  if($('#certb'))$('#certb').onclick=cert;
+  $('#reset').onclick=function(){
+    $('#rs').innerHTML='<span class="small">Барлық нәтиже өшеді. Растайсың ба? </span><button class="btn" id="yes" type="button">Иә, өшір</button> <button class="btn ghost" id="no" type="button">Жоқ</button>';
+    $('#yes').onclick=function(){S={name:S.name,lv:[0,1,2,3].map(function(){return {stars:0,best:0,passed:false};})};save();home();};
+    $('#no').onclick=home;
+  };
+}
+function startLevel(k){
+  [runL1,runL2,runL3,runL4][k]();
+}
+
+/* ---------- album ---------- */
+function album(){
+  theme(0);window.scrollTo(0,0);
+  var cards=OY.map(function(o){
+    return '<article class="acard"><div class="big">'+orn(o.id)+'</div><div><h3>'+o.name+'</h3><p>'+o.desc+'</p><p><b>Мағынасы:</b> '+o.meaning+'.</p>'+
+      '<p class="use">Қолданылады: '+o.use.map(function(p){return PROD[p].name;}).join(', ')+'</p></div></article>';
+  }).join('');
+  $('#stage').innerHTML='<div class="hud"><button class="btn ghost" id="back" type="button">‹ Мәзір</button><div class="ttl" style="color:var(--redd)">Оюлар альбомы</div></div>'+
+   '<p class="msg" style="margin:12px 0 0">Ойынға кіріспес бұрын оюларды қарап шық.</p><div class="agrid">'+cards+'</div>';
+  $('#back').onclick=home;
+}
+
+/* ---------- results ---------- */
+function finish(i,acc){
+  stopTimer();clearToast();
+  var n=acc>=.9?3:acc>=.7?2:acc>=.5?1:0,L=S.lv[i],pass=n>0;
+  if(run.score>L.best)L.best=run.score;
+  if(n>L.stars)L.stars=n;
+  if(pass)L.passed=true;
+  save();theme(i+1);window.scrollTo(0,0);
+  var okN=run.okText||'';
+  var msg=n===3?'Керемет нәтиже! Сен оюларды өте жақсы білесің.':n===2?'Өте жақсы! Аздап қана жетпей қалды.':n===1?'Жарайсың! Деңгейден өттің, ендігі мақсат — 3 жұлдыз.':'Деңгейден өту үшін кемінде 50% дұрыс жауап керек. Тағы бір рет байқап көр, сен міндетті түрде үйренесің!';
+  var last=i===3&&pass&&allPassed();
+  var btns='<button class="btn ghost" id="again" type="button">Қайта ойнау</button><button class="btn ghost" id="menu" type="button">Мәзір</button>';
+  if(pass&&i<3)btns+='<button class="btn" id="nextl" type="button">Келесі деңгей ›</button>';
+  if(last)btns+='<button class="btn" id="cert" type="button">Атағымды көру ★</button>';
+  $('#stage').innerHTML='<section class="qcard result"><p class="eyebrow">'+(i+1)+'-деңгей · '+LEVELS[i].name+'</p><h2>'+(pass?'Деңгейден өттің!':'Тағы байқап көр!')+'</h2>'+
+    stars(n)+'<div class="facts"><div><small>Нәтиже</small><b>'+Math.round(acc*100)+'%</b></div><div><small>Осы ойынның ұпайы</small><b>'+run.score+'</b></div><div><small>Ең жақсы ұпай</small><b>'+L.best+'</b></div></div>'+
+    '<p class="msg">'+msg+'</p><div class="actions">'+btns+'</div></section>';
+  $('#again').onclick=function(){startLevel(i);};
+  $('#menu').onclick=home;
+  if($('#nextl'))$('#nextl').onclick=function(){startLevel(i+1);};
+  if($('#cert'))$('#cert').onclick=cert;
+}
+function cert(){
+  stopTimer();theme(4);window.scrollTo(0,0);
+  var tot=S.lv.reduce(function(a,l){return a+l.best;},0),st=S.lv.reduce(function(a,l){return a+l.stars;},0);
+  var conf='';for(var k=0;k<26;k++)conf+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-duration:'+(3+Math.random()*3).toFixed(1)+'s;animation-delay:-'+(Math.random()*5).toFixed(1)+'s"></i>';
+  $('#stage').innerHTML='<section class="cert"><div class="confetti" aria-hidden="true">'+conf+'</div>'+
+   '<p class="eyebrow">Құттықтаймыз'+(S.name?', '+S.name:'')+'!</p><div class="orow">'+['qoshqar','botakoz','tumar','qanat','tortqulaq'].map(function(id){return orn(id);}).join('')+'</div>'+
+   '<p class="who">Сен барлық деңгейден өттің</p><h2>Ұлттық ою-өрнек білгірі</h2>'+stars(3).replace(/off/g,'on')+
+   '<div class="facts" style="margin-top:14px"><div><small>Жалпы ұпай</small><b>'+tot+'</b></div><div><small>Жұлдыз</small><b>'+st+' / 12</b></div><div><small>Деңгей</small><b>4 / 4</b></div></div>'+
+   '<div class="actions"><button class="btn" id="menu" type="button">Мәзір</button><button class="btn ghost" id="alb" type="button">Оюлар альбомы</button></div></section>';
+  $('#menu').onclick=home;$('#alb').onclick=album;
+}
+
+/* ---------- question player (levels 1 and 4) ---------- */
+function askQ(q,sec,base,after,isLast){
+  var play=$('#play');
+  play.innerHTML='<div class="qcard">'+(q.visual||'')+'<p class="qtxt">'+q.prompt+'</p><div class="opts '+(q.layout||'list')+'">'+
+    q.opts.map(function(o,k){return '<button type="button" class="opt" data-k="'+k+'">'+o.html+'</button>';}).join('')+'</div><div id="fb" aria-live="polite"></div></div>';
+  var done=false;
+  function settle(ch){
+    if(done)return;done=true;
+    var left=timeLeft();stopTimer();
+    var btns=[].slice.call(play.querySelectorAll('.opt'));
+    btns.forEach(function(b,k){b.disabled=true;if(q.opts[k].ok)b.classList.add('right');});
+    var ok=ch>=0&&q.opts[ch].ok,pts=0;
+    if(ch>=0&&!ok)btns[ch].classList.add('wrong');
+    if(ok){pts=base+Math.round(5*left/sec);run.score+=pts;run.ok++;}
+    updScore();
+    var fb=$('#fb');
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML=ok?'<span class="ph">'+praise()+'</span>+'+pts+' ұпай. '+(q.explain||''):
+      '<span class="ph">'+(ch<0?'Уақыт бітті!':'Қате.')+'</span>Дұрыс жауап: <b>'+q.correct+'</b>. '+q.explain;
+    fb.insertAdjacentHTML('beforeend','<div class="row2"><button class="btn" id="nx" type="button">'+(isLast?'Нәтижені көру':'Келесі ›')+'</button></div>');
+    $('#nx').onclick=after;$('#nx').focus({preventScroll:true});
+    fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  [].forEach.call(play.querySelectorAll('.opt'),function(b){b.onclick=function(){settle(+b.dataset.k);};});
+  startTimer(sec,function(){settle(-1);});
+}
+function bigOrn(id){return '<div class="big">'+orn(id)+'</div>';}
+function nameQ(o){
+  return {visual:bigOrn(o.id),prompt:'Бұл оюдың атауы қандай?',layout:'list',correct:o.name,
+    explain:'«'+o.name+'»: '+o.desc.charAt(0).toLowerCase()+o.desc.slice(1),
+    opts:shuf([o].concat(pick(OY.filter(function(x){return x!==o;}),3))).map(function(x){return {html:x.name,ok:x===o};})};
+}
+
+/* ---------- Level 1 ---------- */
+function runL1(){
+  run={score:0,ok:0,i:0};var N=8,qs=pick(OY,N).map(nameQ);
+  shell(0);
+  (function step(){
+    if(run.i>=N)return finish(0,run.ok/N);
+    prog(run.i,N);
+    askQ(qs[run.i],20,10,function(){run.i++;step();},run.i===N-1);
+  })();
+}
+
+/* ---------- Level 2 ---------- */
+function runL2(){
+  run={score:0,first:0};shell(1);
+  var rounds=[{kind:'name',items:pick(OY,5)},{kind:'meaning',items:null}];
+  var horns=0,m=[];shuf(OY).forEach(function(o){if(m.length<5&&!(o.group==='horn'&&horns>=1)){if(o.group==='horn')horns++;m.push(o);}});
+  rounds[1].items=m;
+  (function round(r){
+    var R=rounds[r],left=R.items.length,over=false;
+    prog(r,2,(r+1)+'-кезең / 2');
+    $('#play').innerHTML='<div class="qcard l2"><p class="instr">'+(r===0?'Оюды атауына сәйкестендір: суретті дұрыс жолға сүйреп апар (немесе суретті, сосын жолды түртіп таңда).':'Оюды мағынасына сәйкестендір: суретті дұрыс жолға сүйреп апар.')+'</p>'+
+      '<div class="pool">'+shuf(R.items).map(function(o){return '<div class="tile drag" data-id="'+o.id+'">'+orn(o.id)+'</div>';}).join('')+'</div>'+
+      '<div class="rows">'+shuf(R.items).map(function(o){return '<div class="row slot" data-key="'+o.id+'"><div class="cell"></div><div class="lab">'+(R.kind==='name'?o.name:cap(o.meaning))+'</div></div>';}).join('')+'</div><div class="endbox" id="end"></div></div>';
+    var root=$('#play .qcard');
+    function conclude(ok){
+      if(over)return;over=true;
+      var lf=timeLeft();stopTimer();clearToast();
+      if(ok){var b=Math.round(5*lf/70);run.score+=b;updScore();}
+      var end=$('#end');
+      end.innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><span class="ph">'+(ok?praise():'Уақыт бітті!')+'</span>'+(ok?'Барлық оюды дұрыс орналастырдың.':'Дұрыс жауаптар орнына қойылды. Әр оюдың атауы мен мағынасына қарап шық.')+
+        '<div class="row2"><button class="btn" id="nx" type="button">'+(r===0?'Келесі кезең ›':'Нәтижені көру')+'</button></div></div>';
+      $('#nx').onclick=function(){if(r===0)round(1);else finish(1,run.first/10);};
+      end.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+    dnd(root,function(tile,slot){
+      if(over)return;
+      var id=tile.dataset.id;
+      if(id===slot.dataset.key){
+        var mist=+tile.dataset.m||0,pts=mist?5:10;
+        if(!mist)run.first++;
+        run.score+=pts;updScore();
+        slot.querySelector('.cell').appendChild(tile);tile.classList.add('locked');slot.classList.add('ok','filled');
+        toast(true,'<b>'+praise()+'</b> +'+pts+' ұпай',1600);
+        if(--left===0)conclude(true);
+      }else{
+        tile.dataset.m=(+tile.dataset.m||0)+1;
+        slot.classList.remove('shake');void slot.offsetWidth;slot.classList.add('shake');
+        var o=BYID[id];
+        toast(false,'<b>Қате.</b> Бұл — «'+o.name+'». '+(R.kind==='name'?o.desc:cap(o.meaning)+'.'),5200);
+      }
+    });
+    startTimer(70,function(){
+      [].forEach.call(root.querySelectorAll('.drag:not(.locked)'),function(t){
+        var s=root.querySelector('.slot[data-key="'+t.dataset.id+'"]');s.querySelector('.cell').appendChild(t);t.classList.add('locked');s.classList.add('filled');
+      });
+      conclude(false);
+    });
+  })(0);
+}
+
+/* ---------- Level 3 ---------- */
+function runL3(){
+  run={score:0,first:0};shell(2);
+  var picks=pick(OY,3),secs=[60,50,40],N=2;
+  (function round(r){
+    var o=picks[r],total=N*N,left=total,mist=0,over=false;
+    prog(r,3,(r+1)+'-ою / 3');
+    var slots='',k;for(k=0;k<total;k++)slots+='<div class="slot" data-idx="'+k+'"></div>';
+    var pieces=shuf([0,1,2,3]).map(function(ix){return '<div class="tile piece drag" data-idx="'+ix+'">'+ornPart(o.id,ix,N)+'</div>';}).join('');
+    $('#play').innerHTML='<div class="qcard l3" style="--n:'+N+'"><p class="instr">Оюдың бөліктерін тақтаға дұрыс орналастыр. Ашық көрінетін үлгі саған көмектеседі.</p>'+
+      '<div class="board" id="board"><div class="guide">'+orn(o.id)+'</div>'+slots+'</div><div class="tray" id="tray">'+pieces+'</div><div class="endbox" id="end"></div></div>';
+    var root=$('#play .qcard'),board=$('#board');
+    function conclude(ok){
+      if(over)return;over=true;
+      var lf=timeLeft();stopTimer();clearToast();board.classList.add('done');
+      var bonus=0;if(ok){bonus=Math.round(10*lf/secs[r])+(mist===0?10:0);run.score+=bonus;updScore();}
+      $('#tray').style.display='none';
+      var end=$('#end');
+      end.innerHTML='<div class="reveal"><div class="big">'+orn(o.id)+'</div><div><b>'+(ok?praise():'Уақыт бітті!')+'</b> '+(ok?'Оюдың түпнұсқасы қалпына келді'+(bonus?' (+'+bonus+' бонус)':'')+'.':'Дұрыс орны көрсетілді.')+
+        '<br><b>'+o.name+'</b>: '+o.desc+' <i>Мағынасы: '+o.meaning+'.</i></div></div><div class="fb ok" style="background:none;border:0;padding:0"><div class="row2"><button class="btn" id="nx" type="button">'+(r<2?'Келесі ою ›':'Нәтижені көру')+'</button></div></div>';
+      $('#nx').onclick=function(){if(r<2)round(r+1);else finish(2,run.first/12);};
+      end.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+    dnd(root,function(piece,slot){
+      if(over)return;
+      if(piece.dataset.idx===slot.dataset.idx){
+        var m=+piece.dataset.m||0,pts=m?3:6;if(!m)run.first++;
+        run.score+=pts;updScore();
+        slot.appendChild(piece);piece.classList.add('locked');slot.classList.add('filled');
+        toast(true,'<b>'+praise()+'</b> +'+pts+' ұпай',1200);
+        if(--left===0)conclude(true);
+      }else{
+        piece.dataset.m=(+piece.dataset.m||0)+1;mist++;
+        slot.classList.remove('shake');void slot.offsetWidth;slot.classList.add('shake');
+        toast(false,'<b>Қате.</b> Бұл бөлік мұнда сәйкес келмейді. Ою сызықтарының жалғасын үлгіден қарап, қайта көр.',4200);
+      }
+    });
+    startTimer(secs[r],function(){
+      [].forEach.call(root.querySelectorAll('.drag:not(.locked)'),function(p){
+        var s=root.querySelector('.slot[data-idx="'+p.dataset.idx+'"]');s.appendChild(p);p.classList.add('locked');s.classList.add('filled');
+      });
+      conclude(false);
+    });
+  })(0);
+}
+
+/* ---------- Level 4 ---------- */
+function ornOpt(id){return '<span class="otile">'+orn(id)+'</span>';}
+function prodOpt(id){return prodIco(id)+'<span>'+PROD[id].name+'</span>';}
+function qMeaning(o){
+  var pool=OY.filter(function(x){return x!==o&&!(o.group==='horn'&&x.group==='horn');});
+  return {visual:bigOrn(o.id),prompt:'Бұл оюдың мағынасын тап.',layout:'list',correct:cap(o.meaning),
+    explain:'«'+o.name+'» оюының мағынасы: '+o.meaning+'.',
+    opts:shuf([o].concat(pick(pool,3))).map(function(x){return {html:cap(x.meaning),ok:x===o};})};
+}
+function qOdd(v){
+  var odd,items,prompt,why;
+  if(v===0){
+    var horns=OY.filter(function(x){return x.group==='horn';});
+    odd=pick(OY.filter(function(x){return x.group!=='horn'&&x.id!=='tortqulaq';}),1)[0];items=horns.concat([odd]);
+    prompt='Үшеуі — мүйіз оюлары. Артық оюды тап!';why='Қалған үшеуі — мүйіз оюлары.';
+  }else{
+    odd=pick(['irek','tumar'].map(function(i){return BYID[i];}),1)[0];
+    items=[BYID.botakoz,BYID.tabany,BYID.qanat,odd];
+    prompt='Үшеуі — жануар мен құстың мүшесінен шыққан оюлар (көз, табан, қанат). Артық оюды тап!';why='Қалған үшеуінің атауы көз, табан, қанат сияқты мүшелерден шыққан.';
+  }
+  return {visual:'',prompt:prompt,layout:'grid',correct:odd.name,explain:'Артығы — «'+odd.name+'»: '+odd.meaning.toLowerCase()+'. '+why,
+    opts:shuf(items).map(function(x){return {html:ornOpt(x.id),ok:x===odd};})};
+}
+function qO2P(o){
+  var non=PRODIDS.filter(function(p){return o.use.indexOf(p)<0;}),good=pick(o.use,1)[0],bad=pick(non,Math.min(3,non.length));
+  return {visual:bigOrn(o.id),prompt:'Бұл ою қай бұйымда кездеседі?',layout:'list',correct:PROD[good].name,
+    explain:'«'+o.name+'» оюы мына бұйымдарда қолданылады: '+o.use.map(function(p){return PROD[p].name;}).join(', ')+'.',
+    opts:shuf([good].concat(bad)).map(function(p){return {html:prodOpt(p),ok:p===good};})};
+}
+function qP2O(){
+  var elig=PRODIDS.filter(function(p){return OY.some(function(o){return o.use.indexOf(p)>=0;})&&OY.filter(function(o){return o.use.indexOf(p)<0;}).length>=3;});
+  var p=pick(elig,1)[0],good=pick(OY.filter(function(o){return o.use.indexOf(p)>=0;}),1)[0],bad=pick(OY.filter(function(o){return o.use.indexOf(p)<0;}),3);
+  return {visual:'<div class="big prod">'+prodIco(p)+'<span>'+PROD[p].name+'</span></div>',prompt:'Бұл бұйымда қай ою қолданылады?',layout:'grid',correct:good.name,
+    explain:'«'+PROD[p].name+'» бұйымында «'+good.name+'» оюы қолданылады.',
+    opts:shuf([good].concat(bad)).map(function(x){return {html:ornOpt(x.id),ok:x===good};})};
+}
+function runL4(){
+  run={score:0,ok:0,i:0};var N=10;
+  var types=shuf([0,0,1,1,2,2,3,3,4,4]);
+  var names=shuf(OY),ni=0;
+  function nextO(){var o=names[ni%names.length];ni++;return o;}
+  var oddv=shuf([0,1]),oi=0;
+  var qs=types.map(function(t){
+    if(t===0)return nameQ(nextO());
+    if(t===1)return qMeaning(nextO());
+    if(t===2)return qOdd(oddv[oi++%2]);
+    if(t===3)return qO2P(nextO());
+    return qP2O();
+  });
+  shell(3);
+  (function step(){
+    if(run.i>=N)return finish(3,run.ok/N);
+    prog(run.i,N);
+    askQ(qs[run.i],25,15,function(){run.i++;step();},run.i===N-1);
+  })();
+}
+
+home();
+})();
+</script>
+
+</body></html>
